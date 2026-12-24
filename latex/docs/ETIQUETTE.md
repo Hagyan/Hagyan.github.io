@@ -23,7 +23,7 @@ Proof endings use a small square box. The fill records how a proof relates to it
 
 For a biconditional, prove the two directions separately with `IffForwardProof` and `IffBackwardProof`. Each direction ends with a half-striped square and an arrow. The forward (`\to`) mark fills from the upper-left to the diagonal, leaving the lower-right triangle open. The backward (`\leftarrow`) mark fills from the lower-right. Both use the same 45-degree hatch.
 
-For any positive finite number `N` of cases, write `\begin{CaseProof}{N}`. It prints “Proceed by cases.” Each `AndyCase` is labelled with a lowercase Roman numeral and ends with a square progress mark. The shaded area advances from the lower-right in equal `1/N` increments; the diagonal boundary and hatch retain their 45-degree angle. Supply all `N` cases; the package cannot infer when the argument is complete. There is no three-case limit.
+For any positive finite number `N` of cases, write `\begin{CaseProof}{N}`. It prints “Proceed by cases.” Each `AndyCase` is labelled with a lowercase Roman numeral and ends with a square progress mark. The shaded area advances from the lower-right in equal `1/N` increments; the diagonal boundary and hatch retain their 45-degree angle. Supply all `N` cases; the package cannot infer when the argument is complete. There is no three-case limit. Extra cases raise an error; incomplete casework warns. Nested casework preserves the outer count. Use `\begin{CaseProof}[XM]{N}` to mark attribution independently of progress.
 
 Example:
 

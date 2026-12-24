@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{andysnotes}[2026/11/18 v2.2 Andrew Hagy document style]
+\ProvidesPackage{andysnotes}[2026/12/23 v2.3 Andrew Hagy document style]
 
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=andysnotes,prefix=andysnotes@}
@@ -7,6 +7,8 @@
 \DeclareStringOption[times]{font}    % times, latinmodern, typewriter
 \DeclareStringOption[purple]{accent} % purple, black
 \DeclareStringOption[manual]{bibliography} % manual, angus
+\DeclareStringOption[general]{proofmark} % hollow, general, solid
+\DeclareStringOption[QED]{proofprovenance} % QED, XM, AXM, none
 \DeclareBoolOption[true]{sectionrules}
 \DeclareBoolOption[false]{showsectionnumbers}
 \DeclareBoolOption[false]{studentid}
@@ -221,7 +223,6 @@
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{corollary}{Corollary}[theorem]
 \renewcommand{\thecorollary}{\thetheorem.\roman{corollary}}
-\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 
 \tcbset{andy statement/.style={
   enhanced jigsaw,breakable,
@@ -335,48 +336,89 @@
     \path[fill=white] (0,0) rectangle (.62,.62);
     \begin{scope}
       \clip (0,0) rectangle (.62,.62);
-      \ifstrequal{#1}{solid}{\fill[andyaccent!65](0,0) rectangle (.62,.62);}{%
-        \ifstrequal{#1}{hollow}{}{\andy@progressfill{#1}{#2}}%
+      \edef\andy@boxstyle{#1}\ifdefstring{\andy@boxstyle}{solid}{\fill[andyaccent!65](0,0) rectangle (.62,.62);}{%
+        \ifdefstring{\andy@boxstyle}{hollow}{}{\expandafter\andy@progressfill\expandafter{\andy@boxstyle}{#2}}%
       }%
     \end{scope}
     \draw[andyaccent,line width=.55pt](0,0) rectangle (.62,.62);
   \end{tikzpicture}%
 }
-\newcommand{\AndyProofMark}[2][QED]{%
+% A fill convention and its attribution are independent.
+\newcommand{\andy@tag}[1]{%
+  \edef\andy@tagvalue{#1}%
+  \ifdefstring{\andy@tagvalue}{none}{}{\texttt{\andy@tagvalue}}}
+\newcommand{\andy@validstyle}[1]{%
+  \edef\andy@style{#1}%
+  \ifdefstring{\andy@style}{solid}{}{%
+    \ifdefstring{\andy@style}{hollow}{}{%
+      \ifdefstring{\andy@style}{general}{}{%
+        \PackageError{andysnotes}{Unknown proof mark '#1'}{Use hollow, general or solid.}%
+        \def\andy@style{general}}}}}
+\newcommand{\AndySetProofMark}[2]{%
+  \andy@validstyle{#1}%
+  \edef\andysnotes@proofmark{\andy@style}%
+  \def\andysnotes@proofprovenance{#2}}
+\newcommand{\AndyProofMark}[2][\andysnotes@proofprovenance]{%
   \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
-    \andy@proofbox{#2}{1}\\[-.45em]{\scriptsize\texttt{#1}}
+    \andy@validstyle{#2}\andy@proofbox{\andy@style}{1}\\[-.45em]{\scriptsize\andy@tag{#1}}
   \end{tabular}}}}%
 }
-\newcommand{\AndyBookMark}[1][QED]{\AndyProofMark[#1]{hollow}}
-\newcommand{\AndyGeneralMark}[1][QED]{\AndyProofMark[#1]{general}}
-\newcommand{\AndyOriginalMark}[1][QED]{\AndyProofMark[#1]{solid}}
-\renewcommand{\qedsymbol}{\AndyGeneralMark[QED]}
+\newcommand{\AndyBookMark}[1][\andysnotes@proofprovenance]{\AndyProofMark[#1]{hollow}}
+\newcommand{\AndyGeneralMark}[1][\andysnotes@proofprovenance]{\AndyProofMark[#1]{general}}
+\newcommand{\AndyOriginalMark}[1][\andysnotes@proofprovenance]{\AndyProofMark[#1]{solid}}
+% Historical spelling is a square, never an engraved gravestone glyph.
+\ProvideDocumentCommand{\tombstone}{O{\andysnotes@proofprovenance}}{}
+\RenewDocumentCommand{\tombstone}{O{\andysnotes@proofprovenance}}{\AndyProofMark[#1]{\andysnotes@proofmark}}
+\renewcommand{\qedsymbol}{\tombstone}
 \newcommand{\andy@directionmark}[3]{%
   \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
-    \andy@proofbox{#1}{.5}\\[-.45em]{\scriptsize $#2$}\\[-.55em]{\scriptsize\texttt{#3}}
+    \andy@proofbox{#1}{.5}\\[-.45em]{\scriptsize $#2$}\\[-.55em]{\scriptsize\andy@tag{#3}}
   \end{tabular}}}}%
 }
-\NewDocumentEnvironment{IffForwardProof}{O{QED}}
+\NewDocumentEnvironment{IffForwardProof}{O{\andysnotes@proofprovenance}}
   {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{left}{\rightarrow}{#1}}\begin{proof}[Forward direction]}
   {\end{proof}\endgroup}
-\NewDocumentEnvironment{IffBackwardProof}{O{QED}}
+\NewDocumentEnvironment{IffBackwardProof}{O{\andysnotes@proofprovenance}}
   {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{general}{\leftarrow}{#1}}\begin{proof}[Backward direction]}
   {\end{proof}\endgroup}
 
 \newcounter{andycase}
 \newcounter{andycasetotal}
-\NewDocumentEnvironment{CaseProof}{m}
-  {\begingroup\setcounter{andycase}{0}\setcounter{andycasetotal}{#1}%
+\newif\ifandy@caseactive
+\NewDocumentEnvironment{CaseProof}{O{none}m}
+  {\begingroup
+   \edef\andy@savedcase{\number\value{andycase}}%
+   \edef\andy@savedtotal{\number\value{andycasetotal}}%
+   \andy@caseactivetrue\def\andy@casetag{#1}%
+   \setcounter{andycase}{0}\setcounter{andycasetotal}{#2}%
+   \ifnum\value{andycasetotal}<1
+     \PackageError{andysnotes}{Case total must be positive}{Pass a positive integer case count.}%
+     \setcounter{andycasetotal}{1}\fi
    \par\medskip\noindent\textbf{Proceed by cases.}\par\smallskip}
-  {\endgroup}
+  {\ifnum\value{andycase}=\value{andycasetotal}\else
+     \PackageWarning{andysnotes}{Case count does not match declared total}\fi
+   \setcounter{andycase}{\andy@savedcase}\setcounter{andycasetotal}{\andy@savedtotal}%
+   \endgroup}
 \NewDocumentEnvironment{AndyCase}{o}
-  {\par\medskip\stepcounter{andycase}\noindent
+  {\ifandy@caseactive\else
+     \PackageError{andysnotes}{AndyCase outside CaseProof}{Start a CaseProof environment first.}\fi
+   \par\medskip\stepcounter{andycase}\noindent
    \textit{\roman{andycase})}\IfValueT{#1}{\ \textbf{(#1)}}\quad}
-  {\hfill\AndyCaseProgressMark{\value{andycase}}{\value{andycasetotal}}\par}
-\newcommand{\AndyCaseProgressMark}[2]{%
-  \parbox{2.3em}{\centering
-    \andy@proofbox{general}{\the\numexpr#1\relax/\the\numexpr#2\relax}\\[-.45em]
-    {\tiny\texttt{\number#1/\number#2}}}}
+  {\hfill\AndyCaseProgressMark[\andy@casetag]{\value{andycase}}{\value{andycasetotal}}\par}
+\NewDocumentCommand{\AndyCaseProgressMark}{O{none}mm}{%
+  \ifnum\numexpr#3\relax<1
+    \PackageError{andysnotes}{Case total must be positive}{Use a positive denominator.}%
+  \else\ifnum\numexpr#2\relax<0
+    \PackageError{andysnotes}{Negative case count}{Use a count between zero and the total.}%
+  \else\ifnum\numexpr#2\relax>\numexpr#3\relax
+    \PackageError{andysnotes}{Completed cases exceed total}{Use a count between zero and the total.}%
+  \else
+    \parbox{2.3em}{\centering
+      \andy@proofbox{general}{\the\numexpr#2\relax/\the\numexpr#3\relax}\\[-.45em]
+      {\tiny\texttt{\number\numexpr#2\relax/\number\numexpr#3\relax}}%
+      \edef\andy@tagvalue{#1}\ifdefstring{\andy@tagvalue}{none}{}{%
+        \\[-.3em]{\tiny\andy@tag{#1}}}}%
+  \fi\fi\fi}
 % Short proof-mark explanation for use on the page. Retain the historical
 % command as an alias so existing documents continue to compile.
 \newcommand{\AndyProofNotationFootnote}{\footnote{A hollow square marks a proof quoted from or closely following a source; a striped square marks a general proof; a solid purple square marks a highly original contribution. QED denotes human proof, XM (Ex machina) largely unedited machine output, and AXM (Auxilium ex machina) machine assistance shaped by a human.}}

@@ -8,7 +8,7 @@ From a website checkout, refresh the mirror from a clean, committed checkout of 
 
 ```sh
 git clone --depth 1 https://github.com/Hagyan/andyspackage.git /tmp/andyspackage-mirror
-python3 scripts/sync_latex.py /tmp/andyspackage-mirror
+python3 scripts/sync_latex.py /tmp/andyspackage-mirror --build-pdfs
 git diff --check
 git status --short
 ```
@@ -21,5 +21,8 @@ canonical TeX sources, not copied from stale checked-in PDFs. The CI workflow in
 and Poppler and aborts before proposing a revision if compilation fails. For manual refresh,
 pass `--build-pdfs` to the mirror script.
 The snippet studio obtains current notation from the canonical repository when available.
+
+The website review mirror includes the fresh formatting playground and six-file Overleaf starter.
+It is pinned to validated package revision `16d17f2b763e0f96e6c8052c87ebf93971cc08c6` in [package PR #1](https://github.com/Hagyan/andyspackage/pull/1); the manifest records the review dependency. **Merge the package PR first**, then the website PR (or refresh the mirror again from canonical main afterwards). The ordinary workflow checks canonical main, rebuilds every PDF from the matching TeX source, and never automatically merges changes.
 
 Only approved public files belong in this GitHub Pages repository.

@@ -145,6 +145,8 @@ The optional tag beneath the box records provenance: QED for human proof, XM
 \AndyGeneralMark[AXM]   % striped square
 \AndyOriginalMark[QED]  % solid purple square
 \AndyProofNotationFootnote % concise on-page explanation
+\AndySetProofMark{general}{XM} % scoped default for AI-generated proof
+\tombstone                  % legacy spelling, square not gravestone
 \end{Verbatim}
 
 For a biconditional, use one environment for each direction. At half fill,
@@ -178,8 +180,9 @@ at 45 degrees.
 \end{Verbatim}
 
 The environment prints “Proceed by cases.” and uses the declared total to
-calculate the fraction; it does not check that the number of case blocks
-matches the total. Use \verb|\AndyProofNotationAppendix| for the longer
+calculate the fraction; extra cases raise an error and missing cases issue
+a warning. Add an optional tag, e.g. \verb|\begin{CaseProof}[XM]{5}|.
+Nested casework restores the outer case count. Use \verb|\AndyProofNotationAppendix| for the longer
 explanation and \verb|\AndyOrnamentBreak| for the optional Angus-inspired
 ornamental divider.
 

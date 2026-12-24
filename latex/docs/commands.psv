@@ -158,7 +158,9 @@ Formatting|\AndyBookMark[QED]|proof mark|square proof box|hollow: quoted from or
 Formatting|\AndyGeneralMark[AXM]|proof mark|square proof box with 45-degree hatch|striped: general proof; optional provenance tag
 Formatting|\AndyOriginalMark[QED]|proof mark|solid square proof box|solid purple: highly original contribution
 Formatting|\AndyProofMark[Tag]{style}|proof mark|square proof box|low-level hollow/general/solid proof mark
-Formatting|\AndyCaseProgressMark{1}{3}|proof mark|square proof box with diagonal fill|completed/total case fraction; supports any positive finite total
+Formatting|\AndySetProofMark{general}{XM}|proof mark|redefine default proof style and tag|change ordinary proof and tombstone defaults within scope
+Formatting|\tombstone[XM]|proof mark|square proof box|legacy spelling; same square as the ordinary proof end
+Formatting|\AndyCaseProgressMark[XM]{1}{3}|proof mark|square proof box with diagonal fill|completed/total case fraction; supports any positive finite total
 Formatting|\AndyProofNotationFootnote|footnote|manual footnote|concise proof-mark and provenance explanation
 Formatting|\AndyTombstoneFootnote|footnote|manual footnote|backwards-compatible alias for the proof notation footnote
 Formatting|\AndyProofNotationAppendix|heading|manual section text|long proof-mark and provenance explanation
@@ -186,7 +188,7 @@ Environments|nproposition / ncorollary / nremark|statement|proposition / corolla
 Environments|nchaff / naside / nclaim|statement|chaff / aside / claim|legacy aliases
 
 Environments|IffForwardProof / IffBackwardProof|proof|amsthm proof with custom qedsymbol|biconditional directions; optional provenance tag
-Environments|CaseProof / AndyCase|proof|manual case list with square progress marks|automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area
+Environments|CaseProof / AndyCase|proof|manual case list with square progress marks|automatic “Proceed by cases”; optional attribution; separate nested counts; diagonal area increments
 
 Style options|header=book|book header|—|default: alternating section/title heads and double rule
 Style options|header=plain|plain header|—|simple running head and rule

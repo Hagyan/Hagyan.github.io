@@ -19,3 +19,12 @@ after the complete main.tex. Do not silently repair a proof or change a
 definition. Use an ordinary proof environment for long proofs, or
 ProofBlock for a proof nested in a boxed statement so pages can break.
 Return the complete main.tex and a brief list of required project files.
+
+For AI-generated proofs, set proofprovenance=XM in the andysnotes options
+or use \AndySetProofMark{general}{XM}. AXM is appropriate only when
+meaningful human direction, revision or verification has actually occurred;
+QED is for human proofs. Fill style records source-following, generality
+or originality independently; never claim a result is original based on
+AI generation. The legacy \tombstone draws the same square as \qedsymbol.
+For directional and case proofs, choose the actual attribution explicitly
+(e.g. \begin{IffForwardProof}[XM], \begin{CaseProof}[XM]{3}).

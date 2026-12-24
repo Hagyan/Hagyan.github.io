@@ -34,6 +34,15 @@ after the complete main.tex. Do not silently repair a proof or change a
 definition. Use an ordinary proof environment for long proofs, or
 ProofBlock for a proof nested in a boxed statement so pages can break.
 Return the complete main.tex and a brief list of required project files.
+
+For AI-generated proofs, set proofprovenance=XM in the andysnotes options
+or use \AndySetProofMark{general}{XM}. AXM is appropriate only when
+meaningful human direction, revision or verification has actually occurred;
+QED is for human proofs. Fill style records source-following, generality
+or originality independently; never claim a result is original based on
+AI generation. The legacy \tombstone draws the same square as \qedsymbol.
+For directional and case proofs, choose the actual attribution explicitly
+(e.g. \begin{IffForwardProof}[XM], \begin{CaseProof}[XM]{3}).
 ```
 
 ## Delimiters
@@ -260,7 +269,9 @@ Return the complete main.tex and a brief list of required project files.
 | — | `\AndyGeneralMark[AXM]` | `square proof box with 45-degree hatch` | striped: general proof; optional provenance tag |
 | — | `\AndyOriginalMark[QED]` | `solid square proof box` | solid purple: highly original contribution |
 | — | `\AndyProofMark[Tag]{style}` | `square proof box` | low-level hollow/general/solid proof mark |
-| — | `\AndyCaseProgressMark{1}{3}` | `square proof box with diagonal fill` | completed/total case fraction; supports any positive finite total |
+| — | `\AndySetProofMark{general}{XM}` | `redefine default proof style and tag` | change ordinary proof and tombstone defaults within scope |
+| — | `\tombstone[XM]` | `square proof box` | legacy spelling; same square as the ordinary proof end |
+| — | `\AndyCaseProgressMark[XM]{1}{3}` | `square proof box with diagonal fill` | completed/total case fraction; supports any positive finite total |
 | — | `\AndyProofNotationFootnote` | `manual footnote` | concise proof-mark and provenance explanation |
 | — | `\AndyTombstoneFootnote` | `manual footnote` | backwards-compatible alias for the proof notation footnote |
 | — | `\AndyProofNotationAppendix` | `manual section text` | long proof-mark and provenance explanation |
@@ -297,7 +308,7 @@ Return the complete main.tex and a brief list of required project files.
 | — | `nproposition / ncorollary / nremark` | `proposition / corollary / remark` | legacy aliases |
 | — | `nchaff / naside / nclaim` | `chaff / aside / claim` | legacy aliases |
 | — | `IffForwardProof / IffBackwardProof` | `amsthm proof with custom qedsymbol` | biconditional directions; optional provenance tag |
-| — | `CaseProof / AndyCase` | `manual case list with square progress marks` | automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area |
+| — | `CaseProof / AndyCase` | `manual case list with square progress marks` | automatic “Proceed by cases”; optional attribution; separate nested counts; diagonal area increments |
 
 ## Style options
 

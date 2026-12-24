@@ -516,7 +516,11 @@ Printed & With package & Without package & Use \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{\AndyProofMark[Tag]{style}}} & \texttt{\detokenize{square proof box}} & low-level hollow/general/solid proof mark \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{\AndyCaseProgressMark{1}{3}}} & \texttt{\detokenize{square proof box with diagonal fill}} & completed/total case fraction; supports any positive finite total \\
+\textemdash & \texttt{\detokenize{\AndySetProofMark{general}{XM}}} & \texttt{\detokenize{redefine default proof style and tag}} & change ordinary proof and tombstone defaults within scope \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\tombstone[XM]}} & \texttt{\detokenize{square proof box}} & legacy spelling; same square as the ordinary proof end \\
+\addlinespace[.2em]
+\textemdash & \texttt{\detokenize{\AndyCaseProgressMark[XM]{1}{3}}} & \texttt{\detokenize{square proof box with diagonal fill}} & completed/total case fraction; supports any positive finite total \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{\AndyProofNotationFootnote}} & \texttt{\detokenize{manual footnote}} & concise proof-mark and provenance explanation \\
 \addlinespace[.2em]
@@ -598,7 +602,7 @@ Printed & With package & Without package & Use \\
 \addlinespace[.2em]
 \textemdash & \texttt{\detokenize{IffForwardProof / IffBackwardProof}} & \texttt{\detokenize{amsthm proof with custom qedsymbol}} & biconditional directions; optional provenance tag \\
 \addlinespace[.2em]
-\textemdash & \texttt{\detokenize{CaseProof / AndyCase}} & \texttt{\detokenize{manual case list with square progress marks}} & automatic “Proceed by cases”; diagonal fill advances by 1/N of the box area \\
+\textemdash & \texttt{\detokenize{CaseProof / AndyCase}} & \texttt{\detokenize{manual case list with square progress marks}} & automatic “Proceed by cases”; optional attribution; separate nested counts; diagonal area increments \\
 \addlinespace[.2em]
 \bottomrule
 \end{longtable}
