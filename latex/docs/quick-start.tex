@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[margin=.9in,headheight=42pt]{geometry}
+\usepackage{andyspackage}
+\usepackage[header=book,font=times,accent=purple]{andysnotes}
+\title{Andy’s Package}
+\AndySubtitle{Quick start and style guide}
+\author{Andrew M. Hagy}
+\date{November 2026}
+\begin{document}
+\setcounter{page}{0}
+\AndyMakeTitle
+
+\section{Start a document}
+The easiest workflow is to copy the master Overleaf project, then edit
+\texttt{main.tex}. Keep \texttt{andyspackage.sty}, \texttt{andysnotes.sty},
+and \texttt{andyspics.sty} beside the document source. Select one notation
+line and one style line in the preamble. A percent sign comments out a line;
+leave exactly one line active from each group.
+
+\begin{Verbatim}[fontsize=\small]
+% NOTATION: choose one.
+\usepackage{andyspackage}
+% \usepackage[kripke]{andyspackage}
+% \usepackage[kripke,prooftrees]{andyspackage}
+
+% STYLE: choose one. The first line is the default presentation.
+\usepackage[header=book,font=times,accent=purple]{andysnotes}
+% \usepackage[header=plain,font=times,accent=purple]{andysnotes}
+% \usepackage[header=minimal,font=times,accent=purple]{andysnotes}
+% \usepackage[header=none,font=times,accent=purple]{andysnotes}
+\end{Verbatim}
+
+The default is a portable Times-family text face, purple accents, hidden main
+section numbers, and the book-style running header. The package uses
+\texttt{mathptmx}; it is Times-like rather than a bundled copy of the
+proprietary Times New Roman font. The default compiles with pdfLaTeX.
+
+\section{Choose the header and font}
+The \texttt{header} option controls the running header. Page numbers remain in
+the footer for every choice.
+
+\begin{itemize}
+  \item \texttt{header=book} is the bookish purple default: alternating
+  section/title running heads and the fine double rule.
+  \item \texttt{header=plain} uses a simple running head and rule.
+  \item \texttt{header=minimal} shows the document title, author, date, class,
+  and current section index (for example, \S 1). The student ID is off by
+  default; add \texttt{studentid=true} and set \verb|\AndyStudentID{...}| to
+  show it.
+  \item \texttt{header=none} removes the running header while keeping the
+  footer page number.
+\end{itemize}
+
+Choose one \texttt{font} value:
+
+\begin{itemize}
+  \item \texttt{font=times} (default): portable Times-family text.
+  \item \texttt{font=latinmodern}: Latin Modern text and mathematics.
+  \item \texttt{font=typewriter}: Courier-like monospaced prose, traditional
+  mathematical symbols, indented paragraphs, and more generous line spacing.
+  This alternate presentation takes its cue from the supplied 1967
+  mathematics dissertation; it does not change the Times default.
+\end{itemize}
+
+Other presentation switches are independent:
+
+\begin{itemize}
+  \item \texttt{accent=purple} (default) or \texttt{accent=black} changes the
+  accent color.
+  \item \texttt{sectionrules=true} (default) or \texttt{sectionrules=false}
+  turns the fine rule beneath section titles on or off.
+  \item \texttt{showsectionnumbers=false} (default) hides main section numbers
+  in the headings; set it to \texttt{true} to print them. The counter still
+  advances when numbers are hidden, so the first subsection is 1.1.
+  \item \texttt{bibliography=manual} (default) leaves bibliography choices
+  to the document. \texttt{bibliography=angus} loads the optional
+  alphabetic BibLaTeX style and requires Biber.
+\end{itemize}
+
+Combine options in the same package line, for example:
+\begin{Verbatim}[fontsize=\small]
+\usepackage[header=plain,font=typewriter,accent=black,
+  sectionrules=false,showsectionnumbers=true]{andysnotes}
+\end{Verbatim}
+
+\section{Set the title and metadata}
+A title and author are enough. Course, assignment, subtitle, due date,
+affiliation, and running title are optional and independent. Use
+\verb|\AndyMakeTitle| for a title at the start of the first page, or
+\verb|\AndyMakeTitlePage| for a separate title page.
+
+\begin{Verbatim}[fontsize=\small]
+\title{A Working Title}
+\author{Andrew M. Hagy}
+\date{} % use \today or a fixed date if wanted
+\AndySubtitle{Optional subtitle}
+\AndyCourse{PHIL 4770}
+\AndyAssignment{Homework 3}
+\AndyDue{Friday, November 20, 2026}
+\AndyAffiliation{University of Pennsylvania}
+\AndyRunningTitle{Short title for the even-page header}
+% \AndyStudentID{1234567} % with studentid=true and header=minimal
+\begin{document}
+\AndyMakeTitle
+% \AndyMakeTitlePage % use this instead of \AndyMakeTitle
+\end{Verbatim}
+
+For a zero-indexed first page, put \verb|\setcounter{page}{0}| after
+\verb|\begin{document}|. Change 0 to 1 for conventional page numbering.
+Optional front matter can include \verb|\tableofcontents|; use
+\verb|\AndyStartBodyPages| after front matter to begin the Arabic body at
+page 0.
+
+\section{Use notation, statements, and proofs}
+\texttt{andyspackage} provides notation; \texttt{andysnotes} provides
+document layout and proof environments. For example:
+\[
+  \Gamma\proves\varphi,\qquad
+  \Gamma\entails\varphi,\qquad
+  \Str\satisfies\varphi,\qquad
+  w\forces\varphi,\qquad
+  \RR\subseteq\CC.
+\]
+Use \verb|\entails| for semantic consequence and \verb|\proves| for
+derivability. The source-to-symbol map and ordinary LaTeX alternatives are in
+\path{docs/cheatsheet.md}.
+
+Statement environments such as \texttt{definition}, \texttt{lemma}, and
+\texttt{proposition} share a subsection-local counter. Theorems and
+conjectures have separate global counters. A \texttt{DefinitionBlock} or
+\texttt{TheoremBlock} adds a page-breakable purple frame; the unboxed form
+uses the same counter. \texttt{ProofBlock} uses thin separator rules inside a
+statement instead of a second nested frame, so a long proof can cross a page.
+
+\section{Use square proof marks and case progress}
+Proof marks are square boxes. Hollow means the
+proof is quoted from or closely follows a source; diagonal hatching marks a
+general proof; a solid purple square marks a highly original contribution.
+The optional tag beneath the box records provenance: QED for human proof, XM
+(\emph{Ex machina}) for largely unedited machine output, and AXM
+(\emph{Auxilium ex machina}) for machine assistance shaped by a human.
+
+\begin{Verbatim}[fontsize=\small]
+\AndyBookMark[QED]       % hollow square
+\AndyGeneralMark[AXM]   % striped square
+\AndyOriginalMark[QED]  % solid purple square
+\AndyProofNotationFootnote % concise on-page explanation
+\AndySetProofMark{general}{XM} % scoped default for AI-generated proof
+\tombstone                  % legacy spelling, square not gravestone
+\end{Verbatim}
+
+Optional commentary adds a separate label without changing provenance or
+fill. \verb|\AndyDV[XM][general]| means \emph{divina voluntate} (a seemingly
+miraculous insight); \verb|\AndyPC[AXM][hollow]| prints P\&C, \emph{panem et
+circenses} (spectacle over substance); \verb|\AndyQEIL[QED][solid]| means
+\emph{quod erat in Libro} (an Erd\H{o}s Book joke for an unimprovable or
+comically obvious proof). Use \verb|\AndySetProofComment{DV}| inside an
+ordinary proof, or select PC, QEIL, or none. These labels are optional
+editorial commentary, never substitutes for QED/XM/AXM.
+
+For a biconditional, use one environment for each direction. At half fill,
+the forward arrow’s square is hatched from the upper-left to the diagonal,
+leaving the lower-right triangle open. The backward arrow fills from the
+lower-right. Both boxes keep the same 45-degree hatch.
+
+\begin{Verbatim}[fontsize=\small]
+\begin{IffForwardProof}[QED]
+Assume $P$ and prove $Q$.
+\end{IffForwardProof}
+\begin{IffBackwardProof}[AXM]
+Assume $Q$ and prove $P$.
+\end{IffBackwardProof}
+\end{Verbatim}
+
+For casework, declare a positive finite case count once. Each \texttt{AndyCase}
+is labelled with a lowercase Roman numeral. Its square advances from the
+lower-right by exactly another \(1/N\) of the box’s area, so five cases show
+1/5, 2/5, 3/5, 4/5, and 5/5. The fill edge stays diagonal and the hatch stays
+at 45 degrees.
+
+\begin{Verbatim}[fontsize=\small]
+\begin{CaseProof}{5}
+  \begin{AndyCase}First case.\end{AndyCase}
+  \begin{AndyCase}Second case.\end{AndyCase}
+  \begin{AndyCase}Third case.\end{AndyCase}
+  \begin{AndyCase}Fourth case.\end{AndyCase}
+  \begin{AndyCase}Fifth case.\end{AndyCase}
+\end{CaseProof}
+\end{Verbatim}
+
+The environment prints “Proceed by cases.” and uses the declared total to
+calculate the fraction; extra cases raise an error and missing cases issue
+a warning. Add an optional tag, e.g. \verb|\begin{CaseProof}[XM]{5}|.
+Nested casework restores the outer case count. Use \verb|\AndyProofNotationAppendix| for the longer
+explanation and \verb|\AndyOrnamentBreak| for the optional Angus-inspired
+ornamental divider.
+
+\section{Bibliography, graphics, and scans}
+For a short handout, write \texttt{thebibliography} entries in the main
+document. For the optional Angus-inspired alphabetic style, set
+\texttt{bibliography=angus}, add a \texttt{.bib} file, and compile with Biber;
+the starter reference is in \path{docs/bibliography-biblatex.tex}.
+
+Load \verb|\usepackage{andyspics}| only in documents that need its TikZ,
+diagram, or plotting helpers. Handwritten pages and other non-generated
+material can be included as ordinary images:
+\begin{Verbatim}[fontsize=\small]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{images/handwritten-page-01.jpg}
+  \caption{A handwritten page.}
+\end{figure}
+\end{Verbatim}
+
+\section{Where to look next}
+\path{docs/ETIQUETTE.md} records the living notation and style preferences.
+\path{docs/cheatsheet.pdf} lists the commands; \path{docs/llm-prompt.txt}
+contains the reusable instruction for transcribing handwritten notes. The
+\path{examples/} directory has standalone notation, page-break, and proof-box
+examples. To edit the package, change the relevant \texttt{.sty}, update
+\texttt{docs/commands.psv} when command descriptions change, then run
+\texttt{python3 docs/build\_cheatsheet.py} and recompile this guide and the
+cheat-sheet PDF.
+
+\end{document}

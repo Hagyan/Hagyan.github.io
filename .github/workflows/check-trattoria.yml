@@ -1,0 +1,16 @@
+name: Check public recipe catalogue
+on:
+  pull_request:
+    paths: ['trattoria/**', 'scripts/build_trattoria_catalog.py', '.github/workflows/check-trattoria.yml']
+  push:
+    branches: [main]
+    paths: ['trattoria/**', 'scripts/build_trattoria_catalog.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_trattoria_catalog.py && git diff --exit-code -- trattoria/catalog.json
+      - run: node --check trattoria/books.js

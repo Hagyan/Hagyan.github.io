@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{andyspackage}
+\usepackage[header=none,proofprovenance=none]{andysnotes}
+\begin{document}
+Default legacy square: \tombstone. Default QED command: \qedsymbol.
+\par
+Illustrative swatches (not authorship claims): \AndyBookMark[QED] \AndyGeneralMark[XM] \AndyOriginalMark[AXM].
+\begingroup
+\AndySetProofMark{hollow}{XM}
+Local default: \tombstone. Explicit tag overrides: \tombstone[AXM].
+\endgroup
+\par Restored default: \tombstone.
+\par Commentary swatches: \AndyDV[XM][general]\quad
+\AndyPC[AXM][hollow]\quad\AndyQEIL[QED][solid].
+\begin{proof}[Scoped commentary demonstration]
+\AndySetProofComment{PC}\AndySetProofMark{hollow}{XM} Illustrative only.
+\end{proof}
+\par Restored comment-free default: \tombstone.
+\begin{IffForwardProof}[XM] Illustrative forward mark. \end{IffForwardProof}
+\begin{IffBackwardProof}[XM] Illustrative backward mark. \end{IffBackwardProof}
+Progress swatches:
+\AndyCaseProgressMark{0}{5}
+\AndyCaseProgressMark{1}{5}
+\AndyCaseProgressMark{2}{5}
+\AndyCaseProgressMark{3}{5}
+\AndyCaseProgressMark{4}{5}
+\AndyCaseProgressMark[XM]{5}{5}.
+\begin{CaseProof}[XM]{2}
+\begin{AndyCase}
+Outer case one.
+\begin{CaseProof}{2}
+\begin{AndyCase}Nested case one.\end{AndyCase}
+\begin{AndyCase}Nested case two.\end{AndyCase}
+\end{CaseProof}
+\end{AndyCase}
+\begin{AndyCase}Outer case two.\end{AndyCase}
+\end{CaseProof}
+\end{document}

@@ -1,0 +1,36 @@
+{
+  "repository": "Hagyan/andyspackage",
+  "commit": "240ff047077ba15197f08484e0c2de9db5752e08",
+  "files": {
+    "README.md": "package-README.md",
+    "andyspackage.sty": "symbols/andyspackage.sty",
+    "andysnotes.sty": "formatting/andysnotes.sty",
+    "andyspics.sty": "graphics/andyspics.sty",
+    "docs/quick-start.tex": "docs/quick-start.tex",
+    "docs/cheatsheet.md": "docs/cheatsheet.md",
+    "docs/cheatsheet.tex": "docs/cheatsheet.tex",
+    "docs/ETIQUETTE.md": "docs/ETIQUETTE.md",
+    "docs/commands.psv": "docs/commands.psv",
+    "docs/llm-prompt.txt": "docs/llm-prompt.txt",
+    "docs/AUDIT.md": "docs/AUDIT.md",
+    "formatting-playground.tex": "formatting/formatting-playground.tex",
+    "examples/proof-marks.tex": "examples/proof-marks.tex",
+    "examples/proof-mark-regression.tex": "examples/proof-mark-regression.tex",
+    "examples/pagebreak-demo.tex": "examples/pagebreak-demo.tex",
+    "downloads/AndysPackage-Overleaf-Starter.zip": "downloads/AndysPackage-Overleaf-Starter.zip"
+  },
+  "review_dependency": {
+    "pull_request": "https://github.com/Hagyan/andyspackage/pull/1",
+    "instruction": "Merge package PR first, then website PR (or refresh from canonical main afterwards)."
+  },
+  "generated_pdfs": {
+    "source_commit": "240ff047077ba15197f08484e0c2de9db5752e08",
+    "files": [
+      "docs/quick-start.pdf",
+      "docs/cheatsheet.pdf",
+      "docs/formatting-playground.pdf",
+      "docs/quick-start-preview.pdf"
+    ],
+    "note": "Validated tracked PDFs copied from this exact package review commit; preview extracted here."
+  }
+}

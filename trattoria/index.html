@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trattoria da Andre</title><link rel="stylesheet" href="books.css"></head>
+<body><header><a href="../index.html">← Andrew M. Hagy</a><button type="button" id="shelf">Return to shelf</button><button type="button" id="both">Browse both books</button></header>
+<main>
+<section id="library" aria-label="The bookshelf"><h1>Trattoria da Andre</h1><p class="subtitle">A kitchen and a bar, in two volumes</p><div class="shelf-photo"><div class="book-spines"><button class="spine food" data-book="food"><span>Vol. I</span>Voglio mangiare!</button><button class="spine bar" data-book="bar"><span>Vol. II</span>Voglio bere!</button></div><div class="candle" aria-hidden="true">✦</div></div><button type="button" id="shelf-browse">Search both books without opening animation</button></section>
+<section id="reader" hidden aria-label="Recipe book">
+<div class="controls"><label>Search <input id="query" type="search" placeholder="Recipe, ingredient, category…"></label><label>Category <select id="category"><option value="">All</option></select></label><label>Served <select id="service"><option value="">All</option></select></label><label>Preparation <select id="prep"><option value="">All</option></select></label><button id="contents">Contents</button><button id="front">Front matter</button><button id="back">Back matter</button></div>
+<div class="reader-layout"><aside id="thumbs" aria-label="Pages"></aside><div class="spread" id="spread" aria-live="polite"><article id="left"></article><article id="right"></article></div></div>
+<div class="turns"><button id="prev" aria-label="Previous spread">❮ Previous</button><span id="page-status"></span><button id="next" aria-label="Next spread">Next ❯</button></div>
+</section></main><footer>Draft catalogue · Recipe quantities and invitations to reuse are subject to Andrew’s review.</footer><script src="books.js"></script></body></html>

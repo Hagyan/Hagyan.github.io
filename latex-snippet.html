@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Write a mathematical snippet in LaTeX and copy or save it as a PNG.">
+  <meta name="description" content="Write a mathematical snippet in LaTeX and copy an image or save it as a JPEG.">
   <meta name="theme-color" content="#f5f1e7">
   <title>LaTeX Snippet Studio · Andrew M. Hagy</title>
   <link rel="stylesheet" href="style.css">
@@ -42,9 +42,9 @@
   </style>
 </head>
 <body>
-<header><div class="frame masthead"><a class="name" href="index.html">Andrew M. Hagy<small>Logician in progress</small></a><nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="research.html">Research</a><a href="writing.html">Writing</a><a href="notes.html">Notes</a><a href="publications.html">Publications &amp; Presentations</a><a href="attribution.html">Attribution</a><a href="guestbook.html">Guestbook</a><a href="latex.html">LaTeX Packages</a><a href="misc-projects.html" aria-current="page">Misc. Projects</a></nav></div></header>
+<header><div class="frame masthead"><a class="name" href="index.html">Andrew M. Hagy<small>Logician in progress</small></a><nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="research.html">Research</a><a href="writing.html">Writing</a><a href="notes.html">Notes</a><a href="publications.html">Publications &amp; Presentations</a><a href="attribution.html">Attribution</a><a href="guestbook.html">Guestbook</a><a href="latex.html">LaTeX Packages</a><a href="misc-projects.html" aria-current="page">Misc. Projects</a><a href="trattoria/index.html">Trattoria &amp; Bacaro</a></nav></div></header>
 <main class="frame">
-  <section class="page-title"><p class="eyebrow"><a href="misc-projects.html">Misc. Projects</a> · Mathematical writing</p><h1>LaTeX Snippet Studio</h1><p>Write a short mathematical expression, preview it, then copy or save it as a PNG for Messages and other apps.</p></section>
+  <section class="page-title"><p class="eyebrow"><a href="misc-projects.html">Misc. Projects</a> · Mathematical writing</p><h1>LaTeX Snippet Studio</h1><p>Write a short mathematical expression, preview it, then copy an image or save it as a JPEG for Messages and other apps.</p></section>
   <section class="studio" aria-label="LaTeX snippet editor">
     <div class="studio-grid">
       <div class="studio-card">
@@ -60,8 +60,8 @@
         </div>
         <div class="snippet-actions">
           <button type="button" id="render-button" class="primary">Render now</button>
-          <button type="button" id="copy-button" disabled>Copy PNG</button>
-          <button type="button" id="save-button" disabled>Save PNG</button>
+          <button type="button" id="copy-button" disabled>Copy image</button>
+          <button type="button" id="save-button" disabled>Save JPEG</button>
           <button type="button" id="clear-button">Clear</button>
         </div>
       </div>
@@ -71,7 +71,7 @@
         <p id="studio-status" role="status">Loading the current package commands…</p>
       </div>
     </div>
-    <aside class="studio-note"><p><strong>Privacy and package updates.</strong> Your typed snippet stays in this browser; only the public style files are fetched from GitHub. The page checks the latest <code>main</code> branch when it opens, so changes to the package can appear without editing this page.</p><p>Image copying depends on iOS Safari’s clipboard support. If copying is unavailable, use <strong>Save PNG</strong> and attach the saved image in Messages. This tool is for compact math snippets; it is not a full Overleaf replacement.</p></aside>
+    <aside class="studio-note"><p><strong>Privacy and package updates.</strong> Your typed snippet stays in this browser; only the public style files are fetched from GitHub. The page checks the latest <code>main</code> branch when it opens, so changes to the package can appear without editing this page.</p><p>Image copying depends on iOS Safari’s clipboard support. If copying is unavailable, use <strong>Save JPEG</strong> and attach the saved image in Messages. This tool is for compact math snippets; it is not a full Overleaf replacement.</p></aside>
     <p class="studio-links"><a href="latex.html">LaTeX package notes →</a><a href="https://github.com/Hagyan/andyspackage">Current andyspackage source →</a></p>
   </section>
 </main>
@@ -195,7 +195,7 @@
     }
   }
 
-  function imageBlob() {
+  function imageBlob(type = "image/jpeg") {
     return new Promise((resolve, reject) => {
       if (!renderedSvg) return reject(new Error('Render a formula first.'));
       const rect = renderedSvg.getBoundingClientRect();
@@ -226,7 +226,7 @@
         const y = (cardHeight - formulaHeight) / 2;
         context.drawImage(image, x * scale, y * scale, formulaWidth * scale, formulaHeight * scale);
         URL.revokeObjectURL(url);
-        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG creation failed.')), 'image/png');
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image creation failed.')), type, 0.96);
       };
       image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not prepare the preview image.')); };
       image.src = url;
@@ -246,21 +246,21 @@
   }));
   copyButton.addEventListener('click', async () => {
     try {
-      const blob = await imageBlob();
+      const blob = await imageBlob('image/png');
       if (!navigator.clipboard || !window.ClipboardItem) throw new Error('Clipboard image writing is unavailable in this browser.');
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      setStatus('PNG copied. Open Messages and paste it into your conversation.', 'ok');
+      setStatus('Image copied. Open Messages and paste it into your conversation.', 'ok');
     } catch (error) {
-      setStatus('Could not copy the image here. Use Save PNG, then attach it in Messages.', 'error');
+      setStatus('Could not copy the image here. Use Save JPEG, then attach it in Messages.', 'error');
     }
   });
   saveButton.addEventListener('click', async () => {
     try {
       const blob = await imageBlob();
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a'); link.href = url; link.download = 'latex-snippet.png'; link.click();
+      const link = document.createElement('a'); link.href = url; link.download = 'latex-snippet.jpg'; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      setStatus('PNG saved. On iPhone, check Files or the download indicator.', 'ok');
+      setStatus('JPEG saved. On iPhone, check Files or the download indicator.', 'ok');
     } catch (error) { setStatus(error.message, 'error'); }
   });
   try { const saved = localStorage.getItem('andy-latex-snippet'); if (saved) input.value = saved; } catch (_) {}

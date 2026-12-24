@@ -1,0 +1,346 @@
+% ANDY'S PACKAGE — INTERACTIVE FORMATTING PLAYGROUND
+% In Overleaf: upload the Starter ZIP, choose this file as Main document,
+% select pdfLaTeX, and click Recompile. In each numbered selector below,
+% comment the active line with % and remove % from ONE alternative.
+% Recompile after each experiment. Restore the marked DEFAULT lines to reset.
+% Ctrl+K then Ctrl+C / Ctrl+K then Ctrl+U in VS Code also toggles comments.
+% All commands in this document use the existing .sty files, with no edits to them.
+% Full command reference: docs/cheatsheet.md (generated from docs/commands.psv).
+
+% 01 — PAPER & SIZE: choose one documentclass.
+\documentclass[11pt,letterpaper,twoside]{article} % DEFAULT
+%\documentclass[10pt,letterpaper,twoside]{article}
+%\documentclass[12pt,a4paper,oneside]{article}
+% Choose one geometry line. A taller sample header is applied after andysnotes.
+\usepackage[margin=1in,headheight=42pt]{geometry} % DEFAULT
+%\usepackage[margin=.8in,headheight=42pt]{geometry}
+%\usepackage[inner=1.2in,outer=.85in,top=1in,bottom=1in,headheight=42pt]{geometry}
+
+% 02 — OPTIONAL NOTATION / GRAPHICS / BIBLIOGRAPHY.
+% Set false or true by uncommenting ONLY the desired line for each switch.
+% 'Play...' switches are examples defined in THIS document, not package commands.
+\newif\ifPlayKripke
+\PlayKripkefalse % DEFAULT
+%\PlayKripketrue
+\newif\ifPlayTrees
+\PlayTreesfalse % DEFAULT
+%\PlayTreestrue
+\newif\ifPlayGraphics
+\PlayGraphicsfalse % DEFAULT
+%\PlayGraphicstrue
+\newif\ifPlayAngus
+\PlayAngusfalse % DEFAULT, manual references (no bibliography software)
+%\PlayAngustrue % alphabetic BibLaTeX: requires Biber; Overleaf runs it automatically
+
+\ifPlayKripke\PassOptionsToPackage{kripke}{andyspackage}\fi
+\ifPlayTrees\PassOptionsToPackage{prooftrees}{andyspackage}\fi
+\usepackage{andyspackage}
+
+% 03 — HEADER: choose one.
+\PassOptionsToPackage{header=book}{andysnotes} % DEFAULT, alternating title/section
+%\PassOptionsToPackage{header=plain}{andysnotes}
+%\PassOptionsToPackage{header=minimal}{andysnotes}
+%\PassOptionsToPackage{header=none}{andysnotes} % centered page number remains
+
+% 04 — FONT: choose one. All can be used with pdfLaTeX.
+\PassOptionsToPackage{font=times}{andysnotes} % DEFAULT (portable Times family)
+%\PassOptionsToPackage{font=latinmodern}{andysnotes}
+%\PassOptionsToPackage{font=typewriter}{andysnotes} % monospaced prose, conventional math
+
+% 05 — ACCENT: choose one.
+\PassOptionsToPackage{accent=purple}{andysnotes} % DEFAULT
+%\PassOptionsToPackage{accent=black}{andysnotes}
+
+% 06 — SECTION RULE AND NUMBERING: choose one in each pair.
+\PassOptionsToPackage{sectionrules=true}{andysnotes} % DEFAULT
+%\PassOptionsToPackage{sectionrules=false}{andysnotes}
+\PassOptionsToPackage{showsectionnumbers=false}{andysnotes} % DEFAULT (counter still runs)
+%\PassOptionsToPackage{showsectionnumbers=true}{andysnotes}
+
+% 07 — STUDENT ID: only displayed by header=minimal. Use a fictitious ID in demos.
+\PassOptionsToPackage{studentid=false}{andysnotes} % DEFAULT
+%\PassOptionsToPackage{studentid=true}{andysnotes}
+
+\ifPlayAngus\PassOptionsToPackage{bibliography=angus}{andysnotes}\fi
+\usepackage{andysnotes}
+% Choose one head-height line after loading the style. The sample uses room
+% for four-line student-ID metadata even in the minimal/typewriter combination.
+\geometry{headheight=58pt} % DEFAULT (generous for all header choices)
+%\geometry{headheight=42pt} % package default; use only for shorter headers
+\ifPlayAngus\addbibresource{docs/references.bib}\fi
+\ifPlayGraphics\usepackage{andyspics}\fi
+
+% 08 — TITLE FIELDS: comment individual optional lines to remove them.
+\title{Formatting Playground}
+\author{Example Author} % replace with your name
+\date{Sample date}       % replace with \date{} to suppress it
+%\date{\today}          % or choose a dynamic date (one \date only)
+\AndySubtitle{A guided tour of Andy's Package}
+\AndyCourse{Sample mathematics course}
+\AndyAssignment{Template demonstration}
+\AndyDue{Sample due date}
+\AndyAffiliation{Example institution}
+\AndyRunningTitle{Formatting Playground}
+\AndyStudentID{0000000} % illustrative; hidden unless 07 + minimal header enabled
+
+% 09 — CONTENT SELECTORS: change one boolean at a time, then recompile.
+\newif\ifPlayCover
+\PlayCoverfalse % DEFAULT: inline title
+%\PlayCovertrue % separate cover page
+\newif\ifPlayContents
+\PlayContentsfalse % DEFAULT
+%\PlayContentstrue
+\newif\ifPlayRoman
+\PlayRomanfalse % DEFAULT: body starts at 0
+%\PlayRomantrue % Roman front matter, followed by Arabic body at 0
+\newif\ifPlayBoxed
+\PlayBoxedtrue % DEFAULT
+%\PlayBoxedfalse % same statements, unboxed
+\newif\ifPlayMarks
+\PlayMarkstrue % DEFAULT
+%\PlayMarksfalse
+\newif\ifPlayPageBreak
+\PlayPageBreakfalse % DEFAULT
+%\PlayPageBreaktrue % deliberately long statement/proof across pages
+\newif\ifPlayOrnament
+\PlayOrnamenttrue % DEFAULT
+%\PlayOrnamentfalse
+\newif\ifPlayAppendix
+\PlayAppendixfalse % DEFAULT
+%\PlayAppendixtrue % package's complete proof-notation appendix
+\newif\ifPlayProofFootnote
+\PlayProofFootnotefalse % DEFAULT
+%\PlayProofFootnotetrue
+\newif\ifPlayLetter
+\PlayLetterfalse % DEFAULT
+%\PlayLettertrue % calligraphic drop-cap example
+\newif\ifPlayReferences
+\PlayReferencesfalse % DEFAULT
+%\PlayReferencestrue % choose 02 Angus + this switch for Biber example
+
+\begin{document}
+% 10 — PAGINATION. Default: body page 0. Roman front matter is separate;
+% titlepage can reset pagination, so set the intended scheme after the title.
+\ifPlayRoman
+  \pagenumbering{roman}
+\else
+  \pagenumbering{arabic}\setcounter{page}{0}
+\fi
+\ifPlayCover
+  \AndyMakeTitlePage
+\else
+  \AndyMakeTitle
+\fi
+\ifPlayRoman
+  \ifPlayCover\pagenumbering{roman}\fi
+  \ifPlayContents\tableofcontents\fi
+  \AndyStartBodyPages
+\else
+  \ifPlayCover\pagenumbering{arabic}\setcounter{page}{0}\fi
+  \ifPlayContents\tableofcontents\clearpage\fi
+\fi
+% To start an ordinary body at 1, use \setcounter{page}{1} before its first text.
+% To start after Roman front matter at 1 instead of 0, put that line directly
+% after \AndyStartBodyPages. Recompile twice after enabling the contents.
+
+% The entire file is an AI-generated layout demonstration, not an authorship,
+% review, or originality claim about Andrew. Never reuse the sample attribution
+% marks as genuine assertions. Remove this demo-only qedsymbol override or
+% replace XM with an honestly applicable tag in YOUR own proof.
+\AndySetProofMark{general}{XM}
+
+\section{Reading the notation and typography}
+This document is a working sample, not another style file. Try a different
+header, font, accent, or section option in the preamble, compile, and compare
+this same paragraph and the mathematical symbols below. The ordinary prose
+can contain \emph{emphasis}, \textbf{bold}, and \texttt{monospaced code}.
+
+\subsection{The package's mathematical vocabulary}
+\[
+  \NN \containedin \ZZ \containedin \QQ \containedin \RR \containedin \CC,
+  \qquad \abs{x},\quad \norm{v},\quad \tuple{a,b}.
+\]
+\[
+  \Gamma\proves\varphi\qquad
+  \Gamma\entails\varphi\qquad
+  \Str\satisfies\varphi\qquad
+  w\forces\varphi.
+\]
+These are different judgments even when two glyphs resemble one another.
+Use \verb|\varphi| for the preferred form of phi; a command's arguments
+are placed in braces, and optional arguments in square brackets.
+\LogicLegend
+
+\ifPlayKripke
+  \subsection{Optional Kripke commands}
+  \KripkeLegend
+  \[
+    \kripkeframe{\Worlds}{\Acc},\qquad
+    \kripkemodel{\Worlds}{\Acc}{V}.
+  \]
+\fi
+\ifPlayTrees
+  \subsection{Optional proof trees}
+  \begin{prooftree}
+    \AxiomC{$P\proves P$}
+    \ImpR{$\proves P\to P$}
+  \end{prooftree}
+\fi
+\ifPlayGraphics
+  \subsection{Optional diagrams and graphs}
+  \begin{center}
+    \begin{tikzcd} A \arrow[r,"f"] \arrow[dr,"g"'] & B \arrow[d,"h"] \\ & C \end{tikzcd}
+    \qquad
+    \begin{tikzpicture}
+      \begin{axis}[width=5cm,height=3.5cm,samples=30,domain=0:2]
+        \addplot[andyaccent]{x^2};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+  % For a real image upload your own file, then use:
+  %\includegraphics[width=.65\linewidth]{images/example.pdf}
+\fi
+
+\ifPlayOrnament\AndyOrnamentBreak\fi
+
+\section{Statements and a nested proof}
+\subsection{Numbering, boxed or unboxed}
+Toggle 09 \texttt{PlayBoxed} to compare identical theorem environments.
+Changing boxed to unboxed forms does not alter their shared statement
+counter. The theorem and conjecture counters are separate; the corollary
+uses a Roman suffix under the theorem.
+
+\ifPlayBoxed
+  \begin{DefinitionBlock}[Subset] $A\containedin B$ means each element of $A$ belongs to $B$. \end{DefinitionBlock}
+  \begin{LemmaBlock}[Identity] Every set is contained in itself. \end{LemmaBlock}
+  \begin{PropositionBlock}[Sample] For each set $A$, $A\containedin A$. \end{PropositionBlock}
+  \begin{ClaimBlock} The two displayed formulations agree. \end{ClaimBlock}
+  \begin{ExampleBlock} $\set{0,1}\containedin\NN$. \end{ExampleBlock}
+  \begin{RemarkBlock} A remark shares the local statement counter. \end{RemarkBlock}
+  \begin{NoteBlock} A note is another numbered statement. \end{NoteBlock}
+  \begin{ExerciseBlock} Give a subset of $\NN$. \end{ExerciseBlock}
+  \begin{AsideBlock} An aside can be framed or unframed. \end{AsideBlock}
+  \begin{ChaffBlock} A deliberately peripheral observation. \end{ChaffBlock}
+  \begin{TheoremBlock}[Transitivity]
+    If $A\containedin B$ and $B\containedin C$, then $A\containedin C$.
+    \begin{ProofBlock}
+      Let $x\belongsto A$. Then $x\belongsto B$ and hence $x\belongsto C$.
+      By the definition of subset, $A\containedin C$.
+    \end{ProofBlock}
+  \end{TheoremBlock}
+  \begin{CorollaryBlock} With $B=A$, the implication still holds. \end{CorollaryBlock}
+  \begin{ConjectureBlock}[Layout only] This is a conjecture-block placeholder. \end{ConjectureBlock}
+\else
+  \begin{definition}[Subset] $A\containedin B$ means each element of $A$ belongs to $B$. \end{definition}
+  \begin{lemma}[Identity] Every set is contained in itself. \end{lemma}
+  \begin{proposition}[Sample] For each set $A$, $A\containedin A$. \end{proposition}
+  \begin{claim} The two displayed formulations agree. \end{claim}
+  \begin{example} $\set{0,1}\containedin\NN$. \end{example}
+  \begin{remark} A remark shares the local statement counter. \end{remark}
+  \begin{note} A note is another numbered statement. \end{note}
+  \begin{exercise} Give a subset of $\NN$. \end{exercise}
+  \begin{aside} An aside can be framed or unframed. \end{aside}
+  \begin{chaff} A deliberately peripheral observation. \end{chaff}
+  \begin{theorem}[Transitivity]
+    If $A\containedin B$ and $B\containedin C$, then $A\containedin C$.
+    \begin{proof}
+      Let $x\belongsto A$. Then $x\belongsto B$ and hence $x\belongsto C$.
+      By the definition of subset, $A\containedin C$.
+    \end{proof}
+  \end{theorem}
+  \begin{corollary} With $B=A$, the implication still holds. \end{corollary}
+  \begin{conjecture}[Layout only] This is a conjecture placeholder. \end{conjecture}
+\fi
+
+\ifPlayMarks
+  \section{Proof marks, direction, and casework}
+  These are sample glyphs only, not provenance or originality claims.
+  The fill means source-following (hollow), general (striped), or highly
+  original (solid). The separately selected mnemonic records provenance.
+  QED is human-written and human-verified; XM is substantially machine
+  generated; AXM indicates meaningful human participation in machine-assisted
+  work. Select tags based on the actual proof, not on aesthetic preference.
+
+  % Swatches are deliberately unlabeled by QED/XM/AXM where no proof exists.
+  Hollow \AndyBookMark[ ] \qquad
+  Striped \AndyGeneralMark[ ] \qquad
+  Solid \AndyOriginalMark[ ].
+  % Low-level variant: \AndyProofMark[ ]{hollow} (hollow/general/solid).
+
+  \subsection{Optional playful commentary}
+  Independent examples:
+  \AndyDV[none][general]\qquad
+  \AndyPC[none][hollow]\qquad
+  \AndyQEIL[none][solid].
+  DV: a seemingly miraculous insight; P\&C: spectacle over substance;
+  QEIL: an Erd\H{o}s Book joke for an unimprovable or comically obvious proof.
+  % Choose ONE optional commentary in the following illustrative proof:
+  \begin{proof}[Illustrative commentary toggle]
+    %\AndySetProofComment{DV}
+    %\AndySetProofComment{PC} % prints P&C; do not type a bare ampersand
+    %\AndySetProofComment{QEIL}
+    \AndySetProofComment{none} % DEFAULT: no commentary
+    $A=A$ by reflexivity.
+  \end{proof}
+
+  \subsection{A biconditional in two directions}
+  \begin{IffForwardProof}[XM]
+    Suppose $A\containedin B$ and $B\containedin A$.
+    Extensionality gives $A=B$.
+  \end{IffForwardProof}
+  \begin{IffBackwardProof}[XM]
+    If $A=B$, then each set is contained in the other.
+  \end{IffBackwardProof}
+
+  \subsection{Case progress}
+  The fraction is only a progress indicator. Choose the positive number of
+  cases and supply that many environments; there is no hardcoded limit of three.
+  \begin{CaseProof}[XM]{3}
+    \begin{AndyCase}[First] A placeholder for the first case. \end{AndyCase}
+    \begin{AndyCase}[Second] A placeholder for the second case. \end{AndyCase}
+    \begin{AndyCase}[Third] A placeholder for the final case. \end{AndyCase}
+  \end{CaseProof}
+  % To change to four cases: change {3} to {4} and add another AndyCase.
+  Manual indicator for two of five cases: \AndyCaseProgressMark[XM]{2}{5}. Legacy square: \tombstone[none].
+\fi
+\ifPlayProofFootnote
+  The explanatory notation footnote can be inserted wherever a proof-mark
+  legend is needed.\AndyProofNotationFootnote
+\fi
+\ifPlayAppendix\AndyProofNotationAppendix\fi
+
+\ifPlayPageBreak
+  \section{Deliberate page-break stress test}
+  This long layout-only example is enabled by PlayPageBreaktrue.
+  \begin{TheoremBlock}[Long statement, for layout testing only]
+    \foreach \n in {1,...,14}{
+      This is sample text to demonstrate how a boxed statement can carry
+      across page boundaries without cutting off its contents.\par}
+    \begin{ProofBlock}[Layout-only continuation]
+      \foreach \n in {1,...,24}{
+        This paragraph is a formatting sample, not a mathematical proof.
+        The interior ProofBlock must remain breakable.\par}
+    \end{ProofBlock}
+  \end{TheoremBlock}
+\fi
+
+\section{Small prose conveniences}
+The package supplies \WLoG, \WTS, \WRT, and \SFSoC.
+\ifPlayLetter
+  \DearFriends{reader}{This is the decorative drop-cap example.}
+\fi
+\ifPlayOrnament\AndyOrnamentBreak\fi
+\ifPlayReferences
+  \section{Sample reference}
+  This is fictitious formatting data only; replace it with a real source
+  before publication. Example citation \cite{TemplateReference}.
+  \ifPlayAngus
+    \printbibliography[heading=none]
+  \else
+    \begin{thebibliography}{9}
+    \bibitem{TemplateReference} Example Author,
+       \emph{Replace This Sample Reference}, 2022.
+    \end{thebibliography}
+  \fi
+\fi
+\end{document}

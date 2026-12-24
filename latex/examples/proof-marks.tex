@@ -1,0 +1,44 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=40pt]{geometry}
+\usepackage{andyspackage}
+\usepackage[header=minimal,font=times,accent=purple,proofprovenance=XM]{andysnotes}
+% Add studentid=true to the options and \AndyStudentID{...} if desired.
+\title{Proof Presentation Examples}
+\author{Andrew M. Hagy}
+\date{\today}
+\AndyCourse{Sample class}
+\begin{document}
+\AndyMakeTitle
+\section{Mark styles}
+Illustrative swatches (not author or originality claims). By the book: \AndyBookMark[none]. General proof: \AndyGeneralMark[none].
+Highly original: \AndyOriginalMark[none].
+
+\section{Biconditional}
+\begin{IffForwardProof}[XM]
+Assume $P$ and prove $Q$.
+\end{IffForwardProof}
+\begin{IffBackwardProof}[XM]
+Assume $Q$ and prove $P$.
+\end{IffBackwardProof}
+\section{Casework}
+\begin{CaseProof}[XM]{5}
+\begin{AndyCase}
+First case.
+\end{AndyCase}
+\begin{AndyCase}
+Second case.
+\end{AndyCase}
+\begin{AndyCase}
+Third case.
+\end{AndyCase}
+\begin{AndyCase}
+Fourth case.
+\end{AndyCase}
+\begin{AndyCase}
+Fifth case.
+\end{AndyCase}
+\end{CaseProof}
+\AndyProofNotationAppendix
+\AndyOrnamentBreak
+\end{document}
+
