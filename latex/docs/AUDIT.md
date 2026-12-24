@@ -50,3 +50,8 @@ Exact Times New Roman needs appropriately licensed font files. No
 standalone mobile renderer changes are part of this package revision;
 the mobile renderer should consume the same canonical style files rather
 than carry a divergent copy.
+
+
+December follow-up: add optional DV, P&C and QEIL commentary on a distinct
+third axis, retaining the ordinary square and the selected provenance.
+No commentary appears by default.

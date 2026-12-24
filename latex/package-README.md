@@ -219,6 +219,25 @@ numerals. The case-progress fraction is not itself an authorship marker. Add an 
 **Migration:** replace the old embedded `andysnotes.sty` (and matching `andyspackage.sty`) in every Overleaf project. Older snapshots gave gravestone-shaped marks; `\tombstone`, `\qedsymbol` and `\AndyTombstoneFootnote` now use or explain the square convention. Set `proofmark=hollow|general|solid` and `proofprovenance=QED|XM|AXM|none` in package options, or use `\AndySetProofMark{solid}{AXM}` locally. Explicit tags override the default. Empty tags or `none` omit attribution; do not use that to conceal assistance.
 See [proof etiquette](docs/ETIQUETTE.md) for the exact distinctions.
 
+#### Optional playful commentary
+
+Commentary is a third independent choice: it does not change the square's
+fill or the QED/XM/AXM provenance tag.
+
+| Label | Meaning | Explicit mark example |
+| --- | --- | --- |
+| DV | *Divina voluntate*: the crucial insight seemed to arrive miraculously. | `\AndyDV[XM][general]` |
+| P&C | *Panem et circenses* (Juvenal): spectacle over substance. | `\AndyPC[AXM][hollow]` |
+| QEIL | *Quod erat in Libro*: a tongue-in-cheek reference to Erdős's Book, for an unimprovable or comically obvious proof. | `\AndyQEIL[QED][solid]` |
+
+The optional arguments are actual provenance, then contribution fill;
+omitting either inherits the corresponding default. These examples are
+illustrative, not actual provenance assertions. For an ordinary or
+directional proof ending, call `\AndySetProofComment{DV}` inside the proof,
+before it ends, or within a surrounding group. Use `PC` in source to
+print P&C safely, and `none` to reset. A commentary label is printed on its
+own line below the attribution; it never substitutes for attribution.
+
 #### Common troubleshooting
 
 - Undefined control sequence: check the [command reference](docs/cheatsheet.md),

@@ -267,6 +267,22 @@ uses a Roman suffix under the theorem.
   Solid \AndyOriginalMark[ ].
   % Low-level variant: \AndyProofMark[ ]{hollow} (hollow/general/solid).
 
+  \subsection{Optional playful commentary}
+  Independent examples:
+  \AndyDV[none][general]\qquad
+  \AndyPC[none][hollow]\qquad
+  \AndyQEIL[none][solid].
+  DV: a seemingly miraculous insight; P\&C: spectacle over substance;
+  QEIL: an Erd\H{o}s Book joke for an unimprovable or comically obvious proof.
+  % Choose ONE optional commentary in the following illustrative proof:
+  \begin{proof}[Illustrative commentary toggle]
+    %\AndySetProofComment{DV}
+    %\AndySetProofComment{PC} % prints P&C; do not type a bare ampersand
+    %\AndySetProofComment{QEIL}
+    \AndySetProofComment{none} % DEFAULT: no commentary
+    $A=A$ by reflexivity.
+  \end{proof}
+
   \subsection{A biconditional in two directions}
   \begin{IffForwardProof}[XM]
     Suppose $A\containedin B$ and $B\containedin A$.

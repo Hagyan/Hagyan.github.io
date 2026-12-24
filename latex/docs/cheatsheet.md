@@ -43,6 +43,9 @@ or originality independently; never claim a result is original based on
 AI generation. The legacy \tombstone draws the same square as \qedsymbol.
 For directional and case proofs, choose the actual attribution explicitly
 (e.g. \begin{IffForwardProof}[XM], \begin{CaseProof}[XM]{3}).
+
+Only add DV, PC or QEIL commentary when requested, not as automatic
+judgments about proof quality. It is independent of actual provenance.
 ```
 
 ## Delimiters
@@ -270,6 +273,10 @@ For directional and case proofs, choose the actual attribution explicitly
 | — | `\AndyOriginalMark[QED]` | `solid square proof box` | solid purple: highly original contribution |
 | — | `\AndyProofMark[Tag]{style}` | `square proof box` | low-level hollow/general/solid proof mark |
 | — | `\AndySetProofMark{general}{XM}` | `redefine default proof style and tag` | change ordinary proof and tombstone defaults within scope |
+| — | `\AndySetProofComment{DV}` | `optional commentary label` | select DV, PC or QEIL, or none; separate from fill and provenance |
+| — | `\AndyDV[XM][general]` | `DV commentary` | divina voluntate; crucial idea arrived miraculously; optional provenance and fill |
+| — | `\AndyPC[AXM][hollow]` | `P&C commentary` | panem et circenses; spectacle over substance; PC input prints P&C |
+| — | `\AndyQEIL[QED][solid]` | `QEIL commentary` | quod erat in Libro; Erdős Book joke; unimprovable or comically obvious proof |
 | — | `\tombstone[XM]` | `square proof box` | legacy spelling; same square as the ordinary proof end |
 | — | `\AndyCaseProgressMark[XM]{1}{3}` | `square proof box with diagonal fill` | completed/total case fraction; supports any positive finite total |
 | — | `\AndyProofNotationFootnote` | `manual footnote` | concise proof-mark and provenance explanation |

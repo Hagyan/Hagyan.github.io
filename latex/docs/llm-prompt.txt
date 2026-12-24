@@ -28,3 +28,6 @@ or originality independently; never claim a result is original based on
 AI generation. The legacy \tombstone draws the same square as \qedsymbol.
 For directional and case proofs, choose the actual attribution explicitly
 (e.g. \begin{IffForwardProof}[XM], \begin{CaseProof}[XM]{3}).
+
+Only add DV, PC or QEIL commentary when requested, not as automatic
+judgments about proof quality. It is independent of actual provenance.

@@ -159,6 +159,10 @@ Formatting|\AndyGeneralMark[AXM]|proof mark|square proof box with 45-degree hatc
 Formatting|\AndyOriginalMark[QED]|proof mark|solid square proof box|solid purple: highly original contribution
 Formatting|\AndyProofMark[Tag]{style}|proof mark|square proof box|low-level hollow/general/solid proof mark
 Formatting|\AndySetProofMark{general}{XM}|proof mark|redefine default proof style and tag|change ordinary proof and tombstone defaults within scope
+Formatting|\AndySetProofComment{DV}|proof mark|optional commentary label|select DV, PC or QEIL, or none; separate from fill and provenance
+Formatting|\AndyDV[XM][general]|proof mark|DV commentary|divina voluntate; crucial idea arrived miraculously; optional provenance and fill
+Formatting|\AndyPC[AXM][hollow]|proof mark|P&C commentary|panem et circenses; spectacle over substance; PC input prints P&C
+Formatting|\AndyQEIL[QED][solid]|proof mark|QEIL commentary|quod erat in Libro; Erdős Book joke; unimprovable or comically obvious proof
 Formatting|\tombstone[XM]|proof mark|square proof box|legacy spelling; same square as the ordinary proof end
 Formatting|\AndyCaseProgressMark[XM]{1}{3}|proof mark|square proof box with diagonal fill|completed/total case fraction; supports any positive finite total
 Formatting|\AndyProofNotationFootnote|footnote|manual footnote|concise proof-mark and provenance explanation

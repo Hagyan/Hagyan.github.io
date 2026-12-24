@@ -22,7 +22,7 @@ and Poppler and aborts before proposing a revision if compilation fails. For man
 pass `--build-pdfs` to the mirror script.
 The snippet studio obtains current notation from the canonical repository when available.
 
-The website review mirror includes the fresh formatting playground and six-file Overleaf starter.
-It is pinned to validated package revision `16d17f2b763e0f96e6c8052c87ebf93971cc08c6` in [package PR #1](https://github.com/Hagyan/andyspackage/pull/1); the manifest records the review dependency. **Merge the package PR first**, then the website PR (or refresh the mirror again from canonical main afterwards). The ordinary workflow checks canonical main, rebuilds every PDF from the matching TeX source, and never automatically merges changes.
+The website review mirror includes the fresh formatting playground, optional DV/P&C/QEIL proof commentary, and six-file Overleaf starter.
+It is pinned to validated package revision `240ff047077ba15197f08484e0c2de9db5752e08` in [package PR #1](https://github.com/Hagyan/andyspackage/pull/1); the manifest records the review dependency. **Merge the package PR first**, then the website PR (or refresh the mirror again from canonical main afterwards). The ordinary workflow checks canonical main, rebuilds every PDF from the matching TeX source, and never automatically merges changes.
 
 Only approved public files belong in this GitHub Pages repository.

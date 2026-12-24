@@ -149,6 +149,15 @@ The optional tag beneath the box records provenance: QED for human proof, XM
 \tombstone                  % legacy spelling, square not gravestone
 \end{Verbatim}
 
+Optional commentary adds a separate label without changing provenance or
+fill. \verb|\AndyDV[XM][general]| means \emph{divina voluntate} (a seemingly
+miraculous insight); \verb|\AndyPC[AXM][hollow]| prints P\&C, \emph{panem et
+circenses} (spectacle over substance); \verb|\AndyQEIL[QED][solid]| means
+\emph{quod erat in Libro} (an Erd\H{o}s Book joke for an unimprovable or
+comically obvious proof). Use \verb|\AndySetProofComment{DV}| inside an
+ordinary proof, or select PC, QEIL, or none. These labels are optional
+editorial commentary, never substitutes for QED/XM/AXM.
+
 For a biconditional, use one environment for each direction. At half fill,
 the forward arrow’s square is hatched from the upper-left to the diagonal,
 leaving the lower-right triangle open. The backward arrow fills from the

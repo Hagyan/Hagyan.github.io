@@ -1,6 +1,6 @@
 {
   "repository": "Hagyan/andyspackage",
-  "commit": "16d17f2b763e0f96e6c8052c87ebf93971cc08c6",
+  "commit": "240ff047077ba15197f08484e0c2de9db5752e08",
   "files": {
     "README.md": "package-README.md",
     "andyspackage.sty": "symbols/andyspackage.sty",
@@ -24,7 +24,7 @@
     "instruction": "Merge package PR first, then website PR (or refresh from canonical main afterwards)."
   },
   "generated_pdfs": {
-    "source_commit": "16d17f2b763e0f96e6c8052c87ebf93971cc08c6",
+    "source_commit": "240ff047077ba15197f08484e0c2de9db5752e08",
     "files": [
       "docs/quick-start.pdf",
       "docs/cheatsheet.pdf",

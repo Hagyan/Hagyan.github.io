@@ -96,3 +96,14 @@ git push
 
 Update this document whenever a convention changes. It is a living guide, not a rigid rulebook.
 
+
+
+## Optional playful commentary
+DV (*divina voluntate*) is for a seemingly miraculous crucial idea;
+P&C (*panem et circenses*, Juvenal) for spectacle over substance; QEIL
+(*quod erat in Libro*) is a tongue-in-cheek Erdős Book mark for an
+unimprovable or comically obvious proof. Use `\AndySetProofComment{DV}`,
+`{PC}` or `{QEIL}` locally, or `\AndyDV`, `\AndyPC`, `\AndyQEIL`
+with optional provenance and fill arguments. `none` clears commentary.
+These subjective notes do not establish who wrote the proof or whether
+it is original. Keep actual QED/XM/AXM attribution independent.
