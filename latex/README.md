@@ -1,5 +1,2 @@
-# LaTeX collection — in preparation
-
-Planned: symbol-renaming, formatting, and graphics packages; quick-start guide; command cheat sheet; and examples. No package release is available yet.
-
-See [upload instructions](../LATEX-PACKAGES-README.md) and the [website page](https://hagyan.github.io/latex.html).
+# Public package mirror
+See [mirror instructions](../LATEX-PACKAGES-README.md). Canonical source is [andyspackage](https://github.com/Hagyan/andyspackage); source revision: `source-revision.json`. Edit the canonical repository, not this mirror.

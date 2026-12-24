@@ -1,5 +1,3 @@
-# Symbol renaming
+# Public symbols mirror
 
-Forthcoming. This directory is reserved for the finished files; it contains no working package or completed document yet.
-
-See [upload instructions](../../LATEX-PACKAGES-README.md).
+See [mirror instructions](../../LATEX-PACKAGES-README.md). Edit the canonical andyspackage repository.

@@ -1,0 +1,417 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{andysnotes}[2026/11/18 v2.2 Andrew Hagy document style]
+
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=andysnotes,prefix=andysnotes@}
+\DeclareStringOption[book]{header}   % book, plain, minimal, none
+\DeclareStringOption[times]{font}    % times, latinmodern, typewriter
+\DeclareStringOption[purple]{accent} % purple, black
+\DeclareStringOption[manual]{bibliography} % manual, angus
+\DeclareBoolOption[true]{sectionrules}
+\DeclareBoolOption[false]{showsectionnumbers}
+\DeclareBoolOption[false]{studentid}
+\ProcessKeyvalOptions*
+
+\RequirePackage{amsthm}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{patterns}
+\RequirePackage{microtype}
+\microtypesetup{expansion=false} % the hatch/tag uses small fonts that may be bitmap fonts
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{fancyvrb}
+\RequirePackage{calligra}
+\RequirePackage{lettrine}
+\RequirePackage[most]{tcolorbox}
+\IfFileExists{siunitx.sty}{\RequirePackage{siunitx}}{}
+\IfFileExists{pgfornament.sty}{\RequirePackage{pgfornament}}{}
+
+% Portable Times-family face; exact Times New Roman can be selected in a
+% project that supplies the font files.
+\ifdefstring{\andysnotes@font}{times}{%
+  \RequirePackage[T1]{fontenc}\RequirePackage{mathptmx}%
+}{%
+  \ifdefstring{\andysnotes@font}{typewriter}{%
+    \RequirePackage[T1]{fontenc}\RequirePackage{courier}%
+    \renewcommand{\familydefault}{\ttdefault}%
+    % Typewritten prose with traditional Computer Modern mathematical symbols.
+    \setlength{\parindent}{1.5em}\setlength{\parskip}{0pt}\linespread{1.12}%
+    \AtBeginDocument{\raggedright}%
+  }{%
+    \RequirePackage[T1]{fontenc}\RequirePackage{lmodern}%
+  }%
+}
+\definecolor{AndyPurple}{RGB}{86,10,75}
+\colorlet{andyaccent}{AndyPurple}
+\ifdefstring{\andysnotes@accent}{black}{\colorlet{andyaccent}{black}}{}
+\ifdefstring{\andysnotes@bibliography}{angus}{%
+  \RequirePackage[backend=biber,bibstyle=alphabetic,citestyle=alphabetic,
+    uniquename=init,giveninits=true,dateabbrev=false,
+    maxbibnames=9999,url=true]{biblatex}%
+  \DeclareNameAlias{sortname}{given-family}%
+  \AtBeginBibliography{\renewcommand*{\finalnamedelim}{\addcomma\ and }}%
+}{}
+\PassOptionsToPackage{pdfpagelabels}{hyperref}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=andyaccent,citecolor=andyaccent,
+  urlcolor=andyaccent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\ifdefstring{\andysnotes@font}{typewriter}{%
+  \setlength{\parindent}{1.5em}\setlength{\parskip}{0pt}%
+  \linespread{1.12}\AtBeginDocument{\raggedright}%
+}{}
+\setlength{\headheight}{42pt}
+
+% Headers: book, plain, minimal, or none. The minimal and none styles put
+% the page number in the footer. Student ID display is opt-in.
+% The section counter runs normally, although its number is invisible.
+\ifandysnotes@showsectionnumbers
+  \titleformat{\section}{\Large\bfseries\color{andyaccent}}{\thesection}{.7em}{}
+  \titlecontents{section}[0em]{\addvspace{.7em}\bfseries}
+    {\contentslabel{1.8em}}{}{\titlerule*[.5pc]{.}\contentspage}
+\else
+  \titleformat{\section}{\Large\bfseries\color{andyaccent}}{}{0pt}{}
+  \titlecontents{section}[0em]{\addvspace{.7em}\bfseries}
+    {}{}{\titlerule*[.5pc]{.}\contentspage}
+\fi
+\ifandysnotes@sectionrules
+  \ifandysnotes@showsectionnumbers
+    \titleformat{\section}{\Large\bfseries\color{andyaccent}}{\thesection}{.7em}{}
+      [\vspace{.12em}{\color{andyaccent}\titlerule[.55pt]}]
+  \else
+    \titleformat{\section}{\Large\bfseries\color{andyaccent}}{}{0pt}{}
+      [\vspace{.12em}{\color{andyaccent}\titlerule[.55pt]}]
+  \fi
+\fi
+\titleformat{\subsection}{\large\bfseries\color{andyaccent}}
+  {\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{andyaccent}}
+  {\thesubsubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex}{.7ex}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}
+\newcommand{\andy@runningtitle}{\@title}
+\newcommand{\AndyRunningTitle}[1]{\gdef\andy@runningtitle{#1}}
+\fancypagestyle{andybook}{%
+  \fancyhf{}
+  \if@twoside
+    \fancyhead[LO]{\color{andyaccent}\nouppercase{\leftmark}}
+    \fancyhead[RE]{\color{andyaccent}\nouppercase{\andy@runningtitle}}
+  \else
+    \fancyhead[L]{\color{andyaccent}\nouppercase{\leftmark}}
+    \fancyhead[R]{\color{andyaccent}\nouppercase{\andy@runningtitle}}
+  \fi
+  \fancyfoot[C]{\color{andyaccent}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\headrule}{%
+    \hbox to\headwidth{\color{andyaccent}\leaders\hrule height .8pt\hfill}%
+    \vskip 1.5pt
+    \hbox to\headwidth{\color{andyaccent}\leaders\hrule height .35pt\hfill}%
+  }
+}
+\fancypagestyle{andyplain}{%
+  \fancyhf{}
+  \fancyhead[L]{\nouppercase{\leftmark}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{andyaccent}\leaders\hrule height .4pt\hfill}}
+}
+\fancypagestyle{andynone}{%
+  \fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+}
+
+\makeatletter
+\fancypagestyle{andyminimal}{%
+  \fancyhf{}
+  \fancyhead[L]{\parbox[b]{.72\textwidth}{\raggedright
+    \small\bfseries\@title\\[-.2ex]
+    \normalfont\footnotesize\@author
+    \ifandysnotes@studentid
+      \ifdefempty{\andy@studentid}{}{\\Student ID: \andy@studentid}%
+    \fi
+    \ifdefempty{\andy@course}{}{\\\andy@course}}}
+  \fancyhead[R]{\parbox[b]{.24\textwidth}{\raggedleft
+    \small\ifnum\value{section}>0 \textsection\,\thesection\else\strut\fi\\[-.2ex]
+    \footnotesize\@date}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{andyaccent}\leaders\hrule height .4pt\hfill}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\makeatother
+\makeatletter
+\ifdefstring{\andysnotes@header}{book}{\pagestyle{andybook}}{%
+  \ifdefstring{\andysnotes@header}{minimal}{\pagestyle{andyminimal}}{%
+    \ifdefstring{\andysnotes@header}{none}{\pagestyle{andynone}}{\pagestyle{andyplain}}%
+  }%
+}
+\makeatother
+\newcommand{\AndyStartBodyPages}{\clearpage\pagenumbering{arabic}\setcounter{page}{0}}
+
+\makeatletter
+\newcommand{\andy@subtitle}{}
+\newcommand{\andy@course}{}
+\newcommand{\andy@assignment}{}
+\newcommand{\andy@due}{}
+\newcommand{\andy@affiliation}{}
+\newcommand{\andy@studentid}{}
+\newcommand{\AndySubtitle}[1]{\gdef\andy@subtitle{#1}}
+\newcommand{\AndyCourse}[1]{\gdef\andy@course{#1}}
+\newcommand{\AndyAssignment}[1]{\gdef\andy@assignment{#1}}
+\newcommand{\AndyDue}[1]{\gdef\andy@due{#1}}
+\newcommand{\AndyAffiliation}[1]{\gdef\andy@affiliation{#1}}
+\newcommand{\AndyStudentID}[1]{\gdef\andy@studentid{#1}}
+\newcommand{\AndyMakeTitle}{%
+  \begin{center}
+    \ifdefempty{\andy@course}{}{{\small\scshape \andy@course\par}\vspace{.3em}}%
+    {\LARGE\bfseries\color{andyaccent}\@title\par}
+    \ifdefempty{\andy@subtitle}{}{\vspace{.25em}{\large\andy@subtitle\par}}%
+    \ifdefempty{\andy@assignment}{}{\vspace{.3em}{\large\andy@assignment\par}}%
+    \vspace{.8em}
+    {\large\@author\par}
+    \ifdefempty{\andy@affiliation}{}{{\small\andy@affiliation\par}}%
+    \ifdefempty{\andy@due}{}{\vspace{.3em}{\small Due: \andy@due\par}}%
+    \ifdefempty{\@date}{}{\vspace{.3em}{\small\@date\par}}%
+    \vspace{.55em}
+    {\color{andyaccent}\rule{4.8cm}{.75pt}\par\vspace{2pt}\rule{4.8cm}{.3pt}\par}
+  \end{center}
+  \vspace{.6em}
+}
+\newcommand{\AndyMakeTitlePage}{%
+  \begin{titlepage}\vspace*{.13\textheight}\AndyMakeTitle\end{titlepage}%
+}
+% Compatibility with the original six-argument title call.
+\NewDocumentCommand{\AndyTitle}{O{} m m m m m}{%
+  \ifstrempty{#4}{\title{#2}\AndyCourse{}}{%
+    \title{#4}\AndyCourse{#2\ifstrempty{#3}{}{~#3}}}%
+  \author{#6}\date{}\AndyDue{#5}\AndyAffiliation{#1}\AndyMakeTitle
+}
+\makeatother
+
+% One subsection-local counter for definitions, lemmas, asides, and peers.
+\newtheoremstyle{andystatement}{.8\baselineskip}{.8\baselineskip}
+  {\normalfont}{}{\color{andyaccent}\bfseries}{.}{.5em}{}
+\newtheoremstyle{andytheorem}{.8\baselineskip}{.8\baselineskip}
+  {\itshape}{}{\color{andyaccent}\bfseries}{.}{.5em}{}
+\theoremstyle{andystatement}
+\newtheorem{definition}{Definition}[subsection]
+\renewcommand{\thedefinition}{%
+  \thesection\ifnum\value{subsection}>0 .\arabic{subsection}\fi.\arabic{definition}}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{claim}[definition]{Claim}
+\newtheorem{example}[definition]{Example}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{note}[definition]{Note}
+\newtheorem{exercise}[definition]{Exercise}
+\newtheorem{chaff}[definition]{Chaff}
+\newtheorem{aside}[definition]{Aside}
+\theoremstyle{andytheorem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{corollary}{Corollary}[theorem]
+\renewcommand{\thecorollary}{\thetheorem.\roman{corollary}}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+
+\tcbset{andy statement/.style={
+  enhanced jigsaw,breakable,
+  colback=black!1.5,colframe=andyaccent!42,
+  boxrule=.45pt,arc=2pt,
+  left=9pt,right=9pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,
+  pad at break*=2mm
+}}
+\newtcolorbox{andybox}{andy statement}
+
+% Boxed and unboxed forms use the same statement counter.
+\NewDocumentEnvironment{DefinitionBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{definition}}{\begin{definition}[#1]}}
+  {\end{definition}\end{andybox}}
+\NewDocumentEnvironment{LemmaBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{lemma}}{\begin{lemma}[#1]}}
+  {\end{lemma}\end{andybox}}
+\NewDocumentEnvironment{PropositionBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{proposition}}{\begin{proposition}[#1]}}
+  {\end{proposition}\end{andybox}}
+\NewDocumentEnvironment{ClaimBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{claim}}{\begin{claim}[#1]}}
+  {\end{claim}\end{andybox}}
+\NewDocumentEnvironment{ExampleBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{example}}{\begin{example}[#1]}}
+  {\end{example}\end{andybox}}
+\NewDocumentEnvironment{RemarkBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{remark}}{\begin{remark}[#1]}}
+  {\end{remark}\end{andybox}}
+\NewDocumentEnvironment{NoteBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{note}}{\begin{note}[#1]}}
+  {\end{note}\end{andybox}}
+\NewDocumentEnvironment{ExerciseBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{exercise}}{\begin{exercise}[#1]}}
+  {\end{exercise}\end{andybox}}
+\NewDocumentEnvironment{ChaffBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{chaff}}{\begin{chaff}[#1]}}
+  {\end{chaff}\end{andybox}}
+\NewDocumentEnvironment{AsideBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{aside}}{\begin{aside}[#1]}}
+  {\end{aside}\end{andybox}}
+\NewDocumentEnvironment{TheoremBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{theorem}}{\begin{theorem}[#1]}\normalfont}
+  {\end{theorem}\end{andybox}}
+\NewDocumentEnvironment{ConjectureBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{conjecture}}{\begin{conjecture}[#1]}\normalfont}
+  {\end{conjecture}\end{andybox}}
+\NewDocumentEnvironment{CorollaryBlock}{o}
+  {\begin{andybox}\IfNoValueTF{#1}{\begin{corollary}}{\begin{corollary}[#1]}\normalfont}
+  {\end{corollary}\end{andybox}}
+\NewDocumentEnvironment{ProofBlock}{o}
+  {\par\smallskip{\color{andyaccent}\hrule height .35pt}\smallskip
+   \IfNoValueTF{#1}{\begin{proof}}{\begin{proof}[#1]}}
+  {\end{proof}\smallskip{\color{andyaccent}\hrule height .35pt}\par\smallskip}
+
+% Original numbered aliases remain accepted in older projects.
+\NewDocumentEnvironment{ntheorem}{o}
+  {\IfNoValueTF{#1}{\begin{theorem}}{\begin{theorem}[#1]}}{\end{theorem}}
+\NewDocumentEnvironment{nlemma}{o}
+  {\IfNoValueTF{#1}{\begin{lemma}}{\begin{lemma}[#1]}}{\end{lemma}}
+\NewDocumentEnvironment{ndefinition}{o}
+  {\IfNoValueTF{#1}{\begin{definition}}{\begin{definition}[#1]}}{\end{definition}}
+\NewDocumentEnvironment{nproposition}{o}
+  {\IfNoValueTF{#1}{\begin{proposition}}{\begin{proposition}[#1]}}{\end{proposition}}
+\NewDocumentEnvironment{ncorollary}{o}
+  {\IfNoValueTF{#1}{\begin{corollary}}{\begin{corollary}[#1]}}{\end{corollary}}
+\NewDocumentEnvironment{nremark}{o}
+  {\IfNoValueTF{#1}{\begin{remark}}{\begin{remark}[#1]}}{\end{remark}}
+\NewDocumentEnvironment{nchaff}{o}
+  {\IfNoValueTF{#1}{\begin{chaff}}{\begin{chaff}[#1]}}{\end{chaff}}
+\NewDocumentEnvironment{naside}{o}
+  {\IfNoValueTF{#1}{\begin{aside}}{\begin{aside}[#1]}}{\end{aside}}
+\NewDocumentEnvironment{nclaim}{o}
+  {\IfNoValueTF{#1}{\begin{claim}}{\begin{claim}[#1]}}{\end{claim}}
+
+
+\makeatletter
+% Diagonal square proof boxes. The fraction is the shaded area of the box;
+% the square-root offset keeps each case's area increment exactly 1/N.
+% Style `left` grows from the upper-left; all other progressive styles grow
+% from the lower-right. The 45-degree hatch is shared by every mark.
+\newcommand{\andy@progressfill}[2]{%
+  \pgfmathsetmacro{\andy@fraction}{#2}%
+  \ifdim\andy@fraction pt<.5pt
+    \pgfmathsetmacro{\andy@leg}{.62*sqrt(2*\andy@fraction)}%
+    \ifstrequal{#1}{left}{%
+      \fill[andyaccent!12] (0,.62)--(0,{.62-\andy@leg})--(\andy@leg,.62)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,.62)--(0,{.62-\andy@leg})--(\andy@leg,.62)--cycle;
+    }{%
+      \fill[andyaccent!12] (.62,0)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (.62,0)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+    }%
+  \else
+    \pgfmathsetmacro{\andy@leg}{.62*sqrt(2*(1-\andy@fraction))}%
+    \ifstrequal{#1}{left}{%
+      \fill[andyaccent!12] (0,0)--(0,.62)--(.62,.62)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,0)--(0,.62)--(.62,.62)--(.62,\andy@leg)--({.62-\andy@leg},0)--cycle;
+    }{%
+      \fill[andyaccent!12] (0,0)--(.62,0)--(.62,.62)--(\andy@leg,.62)--(0,{.62-\andy@leg})--cycle;
+      \fill[pattern=north east lines,pattern color=andyaccent]
+        (0,0)--(.62,0)--(.62,.62)--(\andy@leg,.62)--(0,{.62-\andy@leg})--cycle;
+    }%
+  \fi
+}
+\newcommand{\andy@proofbox}[2]{%
+  \begin{tikzpicture}[baseline=-.32ex,x=1em,y=1em]
+    \path[fill=white] (0,0) rectangle (.62,.62);
+    \begin{scope}
+      \clip (0,0) rectangle (.62,.62);
+      \ifstrequal{#1}{solid}{\fill[andyaccent!65](0,0) rectangle (.62,.62);}{%
+        \ifstrequal{#1}{hollow}{}{\andy@progressfill{#1}{#2}}%
+      }%
+    \end{scope}
+    \draw[andyaccent,line width=.55pt](0,0) rectangle (.62,.62);
+  \end{tikzpicture}%
+}
+\newcommand{\AndyProofMark}[2][QED]{%
+  \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
+    \andy@proofbox{#2}{1}\\[-.45em]{\scriptsize\texttt{#1}}
+  \end{tabular}}}}%
+}
+\newcommand{\AndyBookMark}[1][QED]{\AndyProofMark[#1]{hollow}}
+\newcommand{\AndyGeneralMark}[1][QED]{\AndyProofMark[#1]{general}}
+\newcommand{\AndyOriginalMark}[1][QED]{\AndyProofMark[#1]{solid}}
+\renewcommand{\qedsymbol}{\AndyGeneralMark[QED]}
+\newcommand{\andy@directionmark}[3]{%
+  \ensuremath{\vcenter{\hbox{\microtypesetup{expansion=false}\begin{tabular}{c}
+    \andy@proofbox{#1}{.5}\\[-.45em]{\scriptsize $#2$}\\[-.55em]{\scriptsize\texttt{#3}}
+  \end{tabular}}}}%
+}
+\NewDocumentEnvironment{IffForwardProof}{O{QED}}
+  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{left}{\rightarrow}{#1}}\begin{proof}[Forward direction]}
+  {\end{proof}\endgroup}
+\NewDocumentEnvironment{IffBackwardProof}{O{QED}}
+  {\begingroup\renewcommand{\qedsymbol}{\andy@directionmark{general}{\leftarrow}{#1}}\begin{proof}[Backward direction]}
+  {\end{proof}\endgroup}
+
+\newcounter{andycase}
+\newcounter{andycasetotal}
+\NewDocumentEnvironment{CaseProof}{m}
+  {\begingroup\setcounter{andycase}{0}\setcounter{andycasetotal}{#1}%
+   \par\medskip\noindent\textbf{Proceed by cases.}\par\smallskip}
+  {\endgroup}
+\NewDocumentEnvironment{AndyCase}{o}
+  {\par\medskip\stepcounter{andycase}\noindent
+   \textit{\roman{andycase})}\IfValueT{#1}{\ \textbf{(#1)}}\quad}
+  {\hfill\AndyCaseProgressMark{\value{andycase}}{\value{andycasetotal}}\par}
+\newcommand{\AndyCaseProgressMark}[2]{%
+  \parbox{2.3em}{\centering
+    \andy@proofbox{general}{\the\numexpr#1\relax/\the\numexpr#2\relax}\\[-.45em]
+    {\tiny\texttt{\number#1/\number#2}}}}
+% Short proof-mark explanation for use on the page. Retain the historical
+% command as an alias so existing documents continue to compile.
+\newcommand{\AndyProofNotationFootnote}{\footnote{A hollow square marks a proof quoted from or closely following a source; a striped square marks a general proof; a solid purple square marks a highly original contribution. QED denotes human proof, XM (Ex machina) largely unedited machine output, and AXM (Auxilium ex machina) machine assistance shaped by a human.}}
+\let\AndyTombstoneFootnote\AndyProofNotationFootnote
+\newcommand{\AndyProofNotationAppendix}{%
+  \section*{Proof marks and machine assistance}
+  A hollow square marks a proof quoted from or closely following a source.
+  A striped square marks a general proof. A fully shaded square marks a
+  highly original contribution. In case analysis, the square's striped area
+  advances diagonally from the lower-right; each case adds exactly one
+  equal fraction of the box's area, and the fraction reports cases completed.
+  A biconditional may be proved in separate forward and backward directions,
+  each ending with a half-striped directional square. The forward arrow fills
+  from the upper-left; the backward arrow fills from the lower-right.
+  \textsf{QED} denotes a human proof. \textsf{XM} (Ex machina) denotes a proof
+  generated by a machine with little or no human alteration. \textsf{AXM}
+  (Auxilium ex machina) denotes a proof developed with machine assistance and
+  meaningful human direction, revision, or verification.
+}
+\newcommand{\AndyOrnamentBreak}{%
+  \par\medskip\noindent\makebox[\linewidth]{%
+    \rule[.5ex]{.15\linewidth}{.4pt}\hfill
+    \IfFileExists{pgfornament.sty}{\pgfornament[width=.52\linewidth,color=andyaccent]{88}}{\rule{.52\linewidth}{.4pt}}\hfill
+    \rule[.5ex]{.15\linewidth}{.4pt}}\par\medskip
+}
+
+\makeatother
+
+\newcommand{\WLoG}{\textsc{wlog}}
+\newcommand{\WTS}{\textsc{wts}}
+\newcommand{\WRT}{\textsc{wrt}}
+\newcommand{\SFSoC}{\textsc{sfsoc}}
+\newcommand{\DearFriends}[2]{%
+  \lettrine[lines=2,lraise=.35,findent=1em,nindent=0pt]{\calligra Dear} #1,\\
+  #2\par\medskip
+}
+\endinput
+

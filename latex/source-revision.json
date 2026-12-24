@@ -1,0 +1,26 @@
+{
+  "repository": "Hagyan/andyspackage",
+  "commit": "27b2046e594dc1a70a31bc4a3022e01333499b05",
+  "files": {
+    "andyspackage.sty": "symbols/andyspackage.sty",
+    "andysnotes.sty": "formatting/andysnotes.sty",
+    "andyspics.sty": "graphics/andyspics.sty",
+    "docs/quick-start.tex": "docs/quick-start.tex",
+    "docs/cheatsheet.md": "docs/cheatsheet.md",
+    "docs/cheatsheet.tex": "docs/cheatsheet.tex",
+    "docs/ETIQUETTE.md": "docs/ETIQUETTE.md",
+    "docs/commands.psv": "docs/commands.psv",
+    "docs/llm-prompt.txt": "docs/llm-prompt.txt",
+    "examples/proof-marks.tex": "examples/proof-marks.tex",
+    "downloads/AndysPackage-Overleaf-Starter.zip": "downloads/AndysPackage-Overleaf-Starter.zip"
+  },
+  "generated_pdfs": {
+    "source_commit": "27b2046e594dc1a70a31bc4a3022e01333499b05",
+    "files": [
+      "docs/quick-start.pdf",
+      "docs/cheatsheet.pdf",
+      "docs/quick-start-preview.pdf"
+    ],
+    "note": "Built from canonical TeX sources; not copies of stale tracked upstream PDFs."
+  }
+}

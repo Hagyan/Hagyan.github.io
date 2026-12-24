@@ -1,0 +1,41 @@
+name: Review public LaTeX mirror
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: latex-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: github.repository == 'Hagyan/Hagyan.github.io'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install TeX and PDF tools
+        run: sudo apt-get update && sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-pictures poppler-utils
+      - name: Refresh allowlisted public files from canonical main
+        run: |
+          git clone --depth 1 https://github.com/Hagyan/andyspackage.git /tmp/andyspackage-mirror
+          python3 scripts/sync_latex.py /tmp/andyspackage-mirror --build-pdfs
+          git add latex/
+          git diff --cached --check
+      - name: Open a reviewable revision, never publish main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          rev="$(git -C /tmp/andyspackage-mirror rev-parse --short HEAD)"
+          branch="mirror/latex-$rev"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then exit 0; fi
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh public LaTeX mirror ($rev)"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Refresh LaTeX package mirror ($rev)" --body "Review canonical public package changes before publishing. No private files are included."
