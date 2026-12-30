@@ -1,0 +1,2 @@
+# Trattoria and Bacaro
+Add only publication-approved Markdown recipes under `content/food/recipes/` or `content/bar/recipes/`. The JSON front matter must include `public: true` to be included in the catalog; see the examples. The body is currently rendered as plain text, avoiding unsafe HTML. Run `python3 scripts/build_trattoria_catalog.py` from the repository root and commit the generated catalogue with the source. Private recipes, raw photos and personal bartending material belong outside this public repository. Images are intentionally resized and metadata stripped.
