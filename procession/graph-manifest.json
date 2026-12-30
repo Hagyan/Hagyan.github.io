@@ -1,0 +1,28 @@
+{
+  "parts": [
+    "graph-00.bin",
+    "graph-01.bin",
+    "graph-02.bin",
+    "graph-03.bin",
+    "graph-04.bin",
+    "graph-05.bin",
+    "graph-06.bin",
+    "graph-07.bin",
+    "graph-08.bin",
+    "graph-09.bin",
+    "graph-10.bin",
+    "graph-11.bin",
+    "graph-12.bin",
+    "graph-13.bin",
+    "graph-14.bin",
+    "graph-15.bin",
+    "graph-16.bin",
+    "graph-17.bin",
+    "graph-18.bin"
+  ],
+  "raw_sha256": "a563caf09005815c707c384b2d0ff8be35712a0cf6f72cc4063e2b69efe81ab8",
+  "compressed_sha256": "d3ba9e1f0f95d72539eda076268220bfbb24c865d3217dbb934fb895a3d8ddb7",
+  "license": "ODbL-1.0",
+  "source": "OpenStreetMap contributors / Overpass",
+  "timestamp": "2026-12-30T13:18:14Z"
+}
