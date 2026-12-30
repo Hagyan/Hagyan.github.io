@@ -39,29 +39,38 @@ function allowed(e,p){let t=e.t,h=t.highway;if(h==='service'&&!p.service)return 
  return !banned.some(x=>labels.includes(x)||((x==='pa309'||x==='i76'||x==='us1')&&labels.some(y=>y.includes(x))))}
 function snap(g,coord,p,max=0.20){let best=null,bd=Infinity;for(let [id,es] of g.out){if(!es.some(e=>allowed(e,p)))continue;let d=miles(coord,g.nodes.get(id));if(d<bd){best=id;bd=d}}if(best===null||bd>max)throw Error('No eligible road node within '+Math.round(max*5280)+' feet of a point. Pick a road centerline within the extract.');return {id:best,d:bd}}
 class Heap{constructor(){this.a=[]}push(x){let a=this.a,i=a.length;a.push(x);while(i){let p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}pop(){let a=this.a,top=a[0],x=a.pop();if(a.length){let i=0;while(2*i+1<a.length){let j=2*i+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=x[0])break;a[i]=a[j];i=j}a[i]=x}return top}get size(){return this.a.length}}
-function maneuver(prev,e){if(!prev)return null;let angle=((e.heading-prev.heading+540)%360)-180;if(prev.t.junction!=='roundabout'&&e.t.junction==='roundabout')return 'Roundabout';
+function turnAngle(prev,e){return prev?((e.heading-prev.heading+540)%360)-180:0}
+function turnRule(g,prev,e,p,start,end){if(!prev||!p.procession||p.hearse===false)return {penalty:0,angle:Math.abs(turnAngle(prev,e)),relaxed:false};let angle=Math.abs(turnAngle(prev,e)),limit=p.sharpLimit||110,approach=false,circle=prev.t.junction==='roundabout'||e.t.junction==='roundabout';
+ if(angle>=limit&&!circle){let rad=p.approachRadius??.075;if(rad>0){let n=g.nodes.get(e.a),a=g.nodes.get(start),b=g.nodes.get(end),next=g.nodes.get(e.b);approach=(miles(n,a)<=rad&&miles(next,a)<=rad*1.2)||(miles(n,b)<=rad&&miles(next,b)<miles(n,b))}if(!approach)return {blocked:true,penalty:0,angle,relaxed:false}}
+ let penalty=angle>=limit?120:angle>=90?60:angle>=70?18:angle>=50?5:0;return {penalty,angle,relaxed:angle>=limit&&!circle&&approach}}
+function quietPenalty(g,e,p,start,end){if(!p.procession||p.quiet===false)return 0;
+ let h=e.t.highway.replace(/_link$/,''),rate=({motorway:220,trunk:200,primary:120,secondary:75,tertiary:35,unclassified:8,residential:0,living_street:8,service:45,road:30})[h]||0;
+ if(e.t.highway.endsWith('_link'))rate+=30;
+ let names=(p.quietNames||['Germantown Avenue']).map(normalized).filter(Boolean),labels=[e.t.name,e.t.ref,e.t.alt_name,e.t.official_name].flatMap(x=>String(x||'').split(';')).map(normalized);
+ let avoided=names.some(x=>labels.includes(x));if(avoided){let a=g.nodes.get(e.a),b=g.nodes.get(e.b),s=g.nodes.get(start),d=g.nodes.get(end),near=(miles(a,s)<=.12&&miles(b,s)<=.12)||(miles(a,d)<=.12&&miles(b,d)<=.12);if(!near)rate+=250;}return e.d*rate}
+function maneuver(prev,e){if(!prev)return null;let angle=turnAngle(prev,e);if(prev.t.junction!=='roundabout'&&e.t.junction==='roundabout')return 'Roundabout';
  if(e.t.junction==='roundabout'||prev.t.junction==='roundabout')return null;
  if(Math.abs(angle)>=150)return 'U-turn';
  let same=prev.way===e.way||((prev.t.name||prev.t.ref)&&(prev.t.name||prev.t.ref)===(e.t.name||e.t.ref));
  if(!same&&Math.abs(angle)>=30)return angle<0?'Left':'Right';
  if(!same&&e.t.highway.endsWith('_link'))return 'Ramp/exit';return null}
 function route(g,ids,p){
- if(ids.length<2)throw Error('Need origin and destination');let start=ids[0],targets=ids.slice(1),q=new Heap,dist=new Map,rec=new Map;
+ if(ids.length<2)throw Error('Need origin and destination');let start=ids[0],end=ids.at(-1),targets=ids.slice(1),q=new Heap,dist=new Map,rec=new Map,quietCache=new Map;const qcost=e=>{let v=quietCache.get(e.id);if(v===undefined){v=quietPenalty(g,e,p,start,end);quietCache.set(e.id,v)}return v};
  let advance=(n,i)=>{while(i<targets.length&&n===targets[i])i++;return i};
  let si=advance(start,0),sk=start+'|-1|'+si;dist.set(sk,0);q.push([0,start,-1,si,sk]);let final=null,steps=0;
  while(q.size){let [cost,n,last,k,key]=q.pop();if(cost!==dist.get(key))continue;if(k===targets.length){final=key;break}if(++steps>1500000)throw Error('Search limit; use a smaller extract or fewer checkpoints.');
   let prev=last<0?null:g.edges[last],rule=prev&&g.rules.get(n+'|'+prev.way);
   for(let e of g.out.get(n)||[]){if(!allowed(e,p))continue;if(prev&&e.b===prev.a)continue;
    if(rule&&(rule.no.has(e.way)||(rule.only.size&&!rule.only.has(e.way))||(rule.uturn&&e.b===prev.a)))continue;
-   let m=maneuver(prev,e),secs=e.d/Math.min(p.cap||100,e.speed)*3600,signal=g.nodes.get(e.b)?.tags?.highway==='traffic_signals';
-   let nc=cost+secs+(m?(p.turnDelay||0):0)+(signal?(p.signalDelay||0):0),nk=advance(e.b,k),newKey=e.b+'|'+e.id+'|'+nk;
+   let tr=turnRule(g,prev,e,p,start,end);if(tr.blocked)continue;let m=maneuver(prev,e),secs=e.d/Math.min(p.cap||100,e.speed)*3600,signal=g.nodes.get(e.b)?.tags?.highway==='traffic_signals';
+   let nc=cost+secs+tr.penalty+qcost(e)+(m?(p.turnDelay||0):0)+(signal?(p.signalDelay||0):0),nk=advance(e.b,k),newKey=e.b+'|'+e.id+'|'+nk;
    if(nc<(dist.get(newKey)??Infinity)){dist.set(newKey,nc);rec.set(newKey,{key,edge:e.id});q.push([nc,e.b,e.id,nk,newKey])}}
  }
  if(!final)throw Error('No route satisfies these restrictions and ordered checkpoints. Do not silently relax the exclusions.');
  let path=[];for(let key=final;key!==sk;){let r=rec.get(key);path.push(g.edges[r.edge]);key=r.key}path.reverse();
- let distance=0,moving=0,turns=[],signals=0;
- for(let i=0;i<path.length;i++){let e=path[i],m=maneuver(path[i-1],e);distance+=e.d;moving+=e.d/Math.min(p.cap||100,e.speed)*3600;if(g.nodes.get(e.b)?.tags?.highway==='traffic_signals')signals++;if(m)turns.push({type:m,road:e.t.name||e.t.ref||e.t.highway,node:e.a})}
- return {path,distance,moving,turns,signals,seconds:dist.get(final),visited:steps};
+ let distance=0,moving=0,turns=[],signals=0,geometryPenalty=0,localPenalty=0,sharpTurns=[],maxAngle=0,majorDistance=0,namedDistance=0,localDistance=0;
+ for(let i=0;i<path.length;i++){let e=path[i],m=maneuver(path[i-1],e),tr=turnRule(g,path[i-1],e,p,start,end);geometryPenalty+=tr.penalty;localPenalty+=qcost(e);let h=e.t.highway.replace(/_link$/,'');if(['motorway','trunk','primary','secondary'].includes(h))majorDistance+=e.d;if(['residential','unclassified','living_street','service'].includes(h))localDistance+=e.d;if((p.quietNames||['Germantown Avenue']).map(normalized).some(x=>[e.t.name,e.t.ref,e.t.alt_name].map(normalized).includes(x)))namedDistance+=e.d;maxAngle=Math.max(maxAngle,tr.angle);if(tr.angle>=90)sharpTurns.push({angle:Math.round(tr.angle),node:e.a,road:e.t.name||e.t.ref||e.t.highway,relaxed:tr.relaxed,roundabout:e.t.junction==='roundabout'||path[i-1]?.t.junction==='roundabout'});distance+=e.d;moving+=e.d/Math.min(p.cap||100,e.speed)*3600;if(g.nodes.get(e.b)?.tags?.highway==='traffic_signals')signals++;if(m)turns.push({type:m,road:e.t.name||e.t.ref||e.t.highway,node:e.a})}
+ return {path,distance,moving,turns,signals,seconds:dist.get(final)-geometryPenalty-localPenalty,objectiveSeconds:dist.get(final),geometryPenalty,localPenalty,majorDistance,namedDistance,localDistance,sharpTurns,maxAngle,visited:steps};
 }
-return {build,allowed,snap,route,miles,maneuver};
+return {build,allowed,snap,route,miles,maneuver,turnAngle,turnRule,quietPenalty};
 });

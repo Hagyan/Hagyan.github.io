@@ -1,0 +1,8 @@
+(function(root,factory){if(typeof module==='object')module.exports=factory();else root.Address=factory()})(this,function(){
+'use strict';
+function normalize(s){return String(s).split(',')[0].toLowerCase().replace(/[.]/g,'').replace(/[^a-z0-9\s-]/g,' ').replace(/\b(ave|av)\b/g,'avenue').replace(/\bst\b/g,'street').replace(/\brd\b/g,'road').replace(/\bln\b/g,'lane').replace(/\bdr\b/g,'drive').replace(/\bblvd\b/g,'boulevard').replace(/\bpkwy\b/g,'parkway').replace(/\b(ct)\b/g,'court').replace(/\b(n|s|e|w)\b/g,m=>({n:'north',s:'south',e:'east',w:'west'}[m])).replace(/\s+/g,' ').trim()}
+function index(data){let map=new Map,rows=[];for(let x of data.entries||[]){if(!Array.isArray(x)||typeof x[0]!=='string'||!Number.isFinite(x[1])||!Number.isFinite(x[2]))continue;let row={label:x[0],lat:x[1],lon:x[2],key:normalize(x[0])};rows.push(row);if(!map.has(row.key))map.set(row.key,[]);map.get(row.key).push(row)}return {map,rows}}
+function resolve(idx,s){let a=s.trim().split(/[,\s]+/).map(Number);if(a.length===2&&a.every(Number.isFinite)&&Math.abs(a[0])<=90&&Math.abs(a[1])<=180)return {lat:a[0],lon:a[1]};let k=normalize(s),xs=idx?.map.get(k)||[];if(xs.length===1)return xs[0];if(xs.length>1){let f=xs[0];if(xs.every(x=>Math.abs(x.lat-f.lat)<.000025&&Math.abs(x.lon-f.lon)<.000025))return f;throw Error('Multiple mapped locations for '+s+'. Use a displayed coordinate choice or map pin.')}throw Error('Address not in the offline index: '+s+'. Choose a map pin, coordinate, or exact mapped address; no online geocoding is performed.')}
+function suggest(idx,s,limit=12){let k=normalize(s);if(k.length<4||!idx)return [];let out=[];for(let r of idx.rows){if(r.key.startsWith(k)){out.push(r);if(out.length>=limit)break}}return out}
+return {normalize,index,resolve,suggest};
+});
